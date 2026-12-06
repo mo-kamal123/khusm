@@ -1,6 +1,6 @@
 # KHUSM
 
-Phase 6: About us. An oversized heading and concise company introduction follow the dark hero on a muted sage surface. Phase 7 and later website sections remain deferred.
+Phase 8: Products. A dark, full-width gallery follows Services, with large cards that move horizontally as the user scrolls on desktop. Phase 9 and later website sections remain deferred.
 
 ## Local development
 
@@ -76,7 +76,7 @@ Empty directories contain `.gitkeep` files so they can be retained in version co
 
 ## Scope
 
-Phase 6 stops at the About section and its navigation integration. Phase 7 (Services) and subsequent website sections require separate approval to begin.
+Phase 8 stops at the Products gallery and its navigation integration. Phase 9 (Technologies) and subsequent website sections require separate approval to begin.
 
 ## Design system usage
 
@@ -144,9 +144,9 @@ Run the development server and visit `/motion`. Scroll through each example; res
 
 The root layout includes one global skip link, `Navbar`, a focusable content target, and the server-rendered `Footer`, all inside the existing smooth-scroll provider. Page components retain their own semantic main landmarks. Page-specific duplicate skip links were removed; preview content remains in place.
 
-`src/constants/navigation.js` is the shared source for desktop, mobile, fallback, and footer links. Current entries lead to the homepage, About anchor, design-system preview, and motion route. Update this list as real website sections are implemented. No links to unfinished sections or invented contact/social accounts are included. The contact CTA leads to the footer's clearly marked placeholder.
+`src/constants/navigation.js` is the shared source for desktop, mobile, fallback, and footer links. Current entries lead to the homepage, About, Services and Products anchors, design-system preview, and motion route. Update this list as real website sections are implemented. No links to unfinished sections or invented contact/social accounts are included. The contact CTA leads to the footer's clearly marked placeholder.
 
-The sticky header uses the white wordmark on dark at the top of the page and switches to the charcoal wordmark on a light surface after 32px of scrolling. Height remains stable to avoid layout shifts. GSAP handles its entrance; navigation underlines respond to hover, keyboard focus, and the current route. `useScrolled` subscribes to passive scroll events and only re-renders when the threshold changes. Scroll padding keeps anchors clear of the header.
+The sticky header uses the white wordmark on dark at the top of the page and switches to the charcoal wordmark on a light surface after 32px of scrolling. Height remains stable to avoid layout shifts. The header slides away during downward scrolling and returns during upward scrolling. It stays visible near the top, when keyboard focus is inside it, and while the mobile menu is open. Small direction thresholds avoid jitter; passive listeners are cleaned up on navigation/unmount. GSAP handles its entrance; navigation underlines respond to hover, keyboard focus, and the current route. `useScrolled` subscribes to passive scroll events and only re-renders when the threshold changes. Scroll padding keeps anchors clear of the header.
 
 Below 1024px, a native modal dialog provides the mobile menu. It includes an accessible name, an explicit close button, Escape handling, Tab/Shift+Tab wrapping, and native focus restoration. GSAP reveals the entire panel with a 750ms clipping animation and staggered link movement, then closes it over 450ms. Reduced motion bypasses transitions, including when the preference changes while the menu is open. Navigation, browser-history route changes, and switching to desktop dismiss the menu. Tall menus scroll internally on short screens.
 
@@ -160,13 +160,15 @@ Visit `/` and `/motion`. At desktop width, verify the dark header at the top, li
 
 ## Homepage hero
 
+Hero typography uses Space Grotesk for the headline and strapline, and Inter for copy, labels, and controls. Both variable fonts are loaded with `next/font/google` in `src/lib/fonts.js` and scoped to the hero; other sections retain their existing typography.
+
 `src/components/sections/Hero.js` renders the provided `Hero khusm try.png` character and `Teal Arc on Dark Gradient.png` background with Next.js Image. Both assets are decorative and have empty alt text; all meaningful content is real HTML. Original image files remain unchanged. Reserved image areas and responsive sizes prevent layout shifts; both first-screen assets are preloaded.
 
-Copy and action targets live in `src/constants/home.js`. The reference-inspired concept uses an oversized split Think / beyond. headline, a taller centered portrait layered in front, staggered side copy, and a softly fading lower edge. The background extends behind the transparent homepage header; a subtle static grain adds texture. Tablet and mobile flow the character and copy vertically. The hero has a full-viewport minimum and expands naturally on smaller screens.
+Copy and action targets live in `src/constants/home.js`. The hero uses a Software / Solutions. headline, a centered portrait, staggered side copy, and a softly fading lower edge. The headline and portrait share one visual wrapper: text layers above the character at every breakpoint, with a shadow to retain legibility. Narrow screens stack the headline words over the image; tablet and desktop keep the split arrangement. Supporting content flows below the visual on smaller screens. The background extends behind the transparent homepage header, and subtle static grain adds texture.
 
 `HeroMotion` owns one coordinated GSAP entrance timeline for navigation, masked character headline, strapline, supporting text, actions, background, character, and scroll indicator. The navbar skips its independent entrance on the homepage. SplitText splits the two visual headline parts separately, preserving the split layout; the h1 has one stable accessible label. Responsive re-splitting only rebuilds its text tween. Parallax uses a separate nested character wrapper to avoid conflicting transforms. Layout centering uses positioning rather than a transform, so animation cleanup cannot carry a desktop offset into mobile layouts.
 
-The hero's primary action leads to the existing footer contact placeholder. Its secondary action and scroll indicator lead to the light About section. Services, Portfolio, and subsequent sections remain deferred.
+The hero's primary action leads to the existing footer contact placeholder. Its secondary action and scroll indicator lead to the light About section. The Products gallery follows Services; later sections remain deferred.
 
 ### Hero review
 
@@ -189,3 +191,43 @@ The checkpoint has not been pushed to a remote. The About section and other glob
 `AboutMotion` handles a masked heading reveal and subtle staggered copy entrance through the shared motion preference and cleanup hook. No image/parallax animation remains in this section. Static content stays visible when motion or JavaScript is disabled.
 
 The About navigation and hero Explore KHUSM link still target the focusable `#about` section. Review at desktop and mobile widths to check heading size, wrapping, spacing, and scroll navigation.
+
+## Services section
+
+`src/components/sections/Services.js` renders the section heading. `ServicesShowcase.js` handles the interactive list and sticky preview. Editable copy and image paths live in `src/constants/services.js`; the four services follow the supplied visual reference and remain proposed offerings pending confirmation.
+
+Desktop uses a square image on the left and large service links on the right. Natural scrolling activates the row nearest 46% of the viewport height, updating the highlighted link, image, description, and image counter. There is no pinned scroll. The existing Lenis virtualScroll callback applies 45% of normal wheel/trackpad movement while the Services list crosses the reading line, making each active state easier to notice without adding another event handler or animation loop. Touch, keyboard, and programmatic anchor scrolling keep their existing behavior. This weight is configurable in src/lib/animation-config.js. The preview uses CSS sticky positioning; images gently slide upward and crossfade when moving forward, reversing direction when scrolling back. The old clipping wipe is removed. Clicking a service link uses its real hash anchor, with scroll-margin positioning calibrated to the reading line. The existing Lenis provider preserves smooth movement, history, and destination focus.
+
+On narrow screens, the preview sticks beneath the header above the list. The reading line accounts for the header, preview height, and service row height so the highlighted item remains below the image. The preview also accounts for the reduced-motion notice. Functional active-state and image switching stay enabled in reduced-motion mode; decorative transitions follow the saved preference. Scoped `useGSAP` cleanup removes ScrollTrigger on route changes and unmount. Without JavaScript, every service description appears inline alongside working anchors.
+
+The four JPEG files in `public/images/services/` are local illustrative test photographs downloaded from Unsplash's image CDN, not examples of KHUSM client work. Replace them through the constants file when final artwork is available. Original image URLs:
+
+- Web: https://images.unsplash.com/photo-1460925895917-afdab827c52f
+- Mobile: https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c
+- Design: https://images.unsplash.com/photo-1558655146-9f40138edfeb
+- QA: https://images.unsplash.com/photo-1516321318423-f06f85e504b3
+
+### Services review
+
+Visit `/#services`, then scroll down and back up through all four items. Verify that the active link, image, counter, and description stay synchronized. Click a service to check its anchor and focus. Review at 320px, 375px, 768px, 1024px, and 1440px widths, including the sticky mobile preview. Navigate to a preview route and back through Services to check cleanup. Reduced motion should switch content immediately, and disabling JavaScript should reveal all inline descriptions.
+
+## Products gallery
+
+`src/components/sections/Products.js` server-renders four large cards from `src/constants/products.js`. Each card has a name, category, description, image, proposed stack, and optional `caseStudyHref`. All current cards are clearly marked Sample concept and do not represent completed projects or client work. Case-study links render only when a real URL is provided; no dummy routes are created.
+
+`ProductsMotion` enables horizontal movement at 1024px width and 704px height or above when full motion is enabled. The full-viewport scene stays in place using CSS sticky positioning while GSAP ScrollTrigger translates the wide card rail. Scroll distance is derived from the actual rail overflow with a 1.15 multiplier, so the final card and trailing gutter remain fully visible. A progress bar and current-card counter track the journey; nested image movement adds subtle horizontal parallax. No extra wheel handlers, scroll lock, or animation-frame loop is added.
+
+Viewport resizing and ScrollTrigger refresh recalculate the travel distance. GSAP matchMedia/useGSAP cleanup restores rail/image transforms, removes artificial scroll space, and returns to normal document flow when changing routes, reducing motion, or crossing a responsive breakpoint. Tablet, mobile, short windows, reduced-motion mode, and JavaScript-disabled browsing use the natural card grid/list. Keyboard Page Down/Up can advance and reverse the desktop gallery through ordinary page scrolling.
+
+Local placeholder photos are in `public/images/products/`, downloaded from Unsplash's image CDN. Replace them and the sample copy when actual product assets are available. Source image identifiers:
+
+- Workspace: `photo-1497366754035-f200968a6e72`
+- Explore: `photo-1500530855697-b586d89ba3ee`
+- Studio: `photo-1494438639946-1ebd1d20bf85`
+- Connect: `photo-1519389950473-47ba0277781c`
+
+### Products review
+
+Open `/#products` on a desktop-sized screen and scroll through all four cards, then reverse direction. Check the current-card counter, progress line, image parallax, and complete visibility of the last card. Try Page Down/Up and continue scrolling out of the gallery to the footer. Resize to tablet/mobile or a short window and verify all cards are readable in document flow. Select Reduced motion to check restoration, then Full motion to reactivate the horizontal scene. Navigate to a preview page and return through Products to verify route cleanup.
+
+

@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import { createContext, useCallback, useContext, useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { useMotionPreference } from "./MotionPreferenceProvider";
+import { animationConfig } from "@/lib/animation-config";
 
 const ScrollLockContext = createContext(null);
 
@@ -44,6 +45,17 @@ export default function SmoothScrollProvider({ children }) {
         anchors: false, // Handled below to preserve URL history and keyboard focus.
         allowNestedScroll: true,
         stopInertiaOnNavigate: true,
+        virtualScroll: (input) => {
+          if (input.event.type !== "wheel" || input.event.ctrlKey) return true;
+          const region = document.querySelector(".services__showcase");
+          if (!region) return true;
+          const bounds = region.getBoundingClientRect();
+          const readingLine = window.innerHeight * 0.46;
+          if (bounds.top <= readingLine && bounds.bottom >= readingLine) {
+            input.deltaY *= animationConfig.services.wheelMultiplier;
+          }
+          return true;
+        },
       });
       const tick = (seconds) => lenis.raf(seconds * 1000);
       state.current.instance = lenis;

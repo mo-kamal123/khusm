@@ -1,7 +1,8 @@
 :root { --header-height: 5rem; }
 html { scrollbar-gutter: stable; scroll-padding-top: calc(var(--header-height) + 1.5rem); }
 html.scroll-locked { overflow: hidden; }
-.site-header { position: sticky; top: 0; z-index: 40; background: var(--background); color: var(--foreground); border-bottom: 1px solid transparent; transition: background-color var(--duration-normal) var(--ease-standard), color var(--duration-normal) var(--ease-standard), border-color var(--duration-normal) var(--ease-standard); }
+.site-header { position: sticky; top: 0; z-index: 40; background: var(--background); color: var(--foreground); border-bottom: 1px solid transparent; transition: transform var(--duration-normal) var(--ease-standard), background-color var(--duration-normal) var(--ease-standard), color var(--duration-normal) var(--ease-standard), border-color var(--duration-normal) var(--ease-standard); }
+.site-header[data-hidden="true"]:not(:focus-within) { transform: translateY(calc(-100% - 1px)); }
 .site-header[data-scrolled="true"] { border-bottom-color: var(--border); }
 .navbar__bar { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
 .site-brand { display: inline-flex; align-items: center; flex-shrink: 0; }

@@ -2,6 +2,8 @@
 export const navigation = [
   { label: "Overview", href: "/" },
   { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Products", href: "/#products" },
   { label: "Design system", href: "/design-system" },
   { label: "Motion", href: "/motion" },
 ];

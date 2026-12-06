@@ -5,7 +5,7 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { animationConfig } from "@/lib/animation-config";
 import { useMotionPreference } from "@/components/providers/MotionPreferenceProvider";
 
-export default function HeroMotion({ children }) {
+export default function HeroMotion({ children, className = "" }) {
   const root = useRef(null);
   const { enabled } = useMotionPreference();
   useGSAP(() => {
@@ -21,7 +21,6 @@ export default function HeroMotion({ children }) {
         .fromTo(".hero__eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.28)
         .fromTo(".hero__strapline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.5)
         .fromTo(".hero__description", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.65)
-        .fromTo(".hero__supporting", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.7)
         .fromTo(".hero__actions", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.75)
         .fromTo(".hero__background", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.2 }, 0.45)
         .fromTo(".hero__figure", { opacity: 0, y: 55, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1.1 }, 0.6)
@@ -44,5 +43,5 @@ export default function HeroMotion({ children }) {
     return () => media.revert();
   }, { scope: root, dependencies: [enabled], revertOnUpdate: true });
 
-  return <section ref={root} id="hero" className="hero" data-theme="dark" aria-labelledby="hero-title">{children}</section>;
+  return <section ref={root} id="hero" className={`hero ${className}`} data-theme="dark" aria-labelledby="hero-title">{children}</section>;
 }
