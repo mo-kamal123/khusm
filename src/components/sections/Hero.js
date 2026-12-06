@@ -27,7 +27,7 @@ export default function Hero() {
           <MagneticButton href={heroContent.primaryAction.href} size="lg">{heroContent.primaryAction.label}<ArrowUpRight size={18} aria-hidden="true" /></MagneticButton>
           <a className="hero__secondary" href={heroContent.secondaryAction.href}>{heroContent.secondaryAction.label}<ArrowDown size={16} aria-hidden="true" /></a>
         </div>
-        <div className="hero__bottom"><span>Ideas. Code. Possibilities.</span><a href="#contact" className="hero__scroll">Scroll to connect<span><ArrowDown size={16} aria-hidden="true" /></span></a><span className="hero__edition">Independent thinking. Lasting impact.</span></div>
+        <div className="hero__bottom"><span>Ideas. Code. Possibilities.</span><a href="#about" className="hero__scroll">Scroll to explore<span><ArrowDown size={16} aria-hidden="true" /></span></a><span className="hero__edition">Independent thinking. Lasting impact.</span></div>
       </Container>
     </HeroMotion>
   );
