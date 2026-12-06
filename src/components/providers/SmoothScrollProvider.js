@@ -3,6 +3,7 @@
 import Lenis from "lenis";
 import { createContext, useCallback, useContext, useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { useMotionPreference } from "./MotionPreferenceProvider";
 
 const ScrollLockContext = createContext(null);
 
@@ -11,6 +12,7 @@ export function useScrollLock() {
 }
 
 export default function SmoothScrollProvider({ children }) {
+  const { enabled } = useMotionPreference();
   const state = useRef({ instance: null, locks: new Set() });
   const lockScroll = useCallback(() => {
     const token = Symbol("scroll-lock");
@@ -28,15 +30,17 @@ export default function SmoothScrollProvider({ children }) {
   }, []);
 
   useGSAP(() => {
+    if (!enabled) return;
     const media = gsap.matchMedia();
     // One ticker drives wheel, touch inertia, and in-page anchor transitions.
-    media.add("(prefers-reduced-motion: no-preference)", () => {
+    media.add("all", () => {
       const lenis = new Lenis({
         autoRaf: false,
         lerp: 0.075,
         smoothWheel: true,
         syncTouch: true,
         syncTouchLerp: 0.075,
+        respectReducedMotion: false, // The shared preference already resolves system vs explicit user choice.
         anchors: false, // Handled below to preserve URL history and keyboard focus.
         allowNestedScroll: true,
         stopInertiaOnNavigate: true,
@@ -104,7 +108,7 @@ export default function SmoothScrollProvider({ children }) {
       };
     });
     return () => media.revert();
-  });
+  }, { dependencies: [enabled], revertOnUpdate: true });
 
   return <ScrollLockContext.Provider value={lockScroll}>{children}</ScrollLockContext.Provider>;
 }

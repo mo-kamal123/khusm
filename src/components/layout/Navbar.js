@@ -11,9 +11,12 @@ import { navigation, contact } from "@/constants/navigation";
 import Container from "@/components/ui/Container";
 import Logo from "@/components/ui/Logo";
 import MobileMenu from "./MobileMenu";
+import { MotionNotice } from "@/components/ui/MotionSettings";
+import { useMotionPreference } from "@/components/providers/MotionPreferenceProvider";
 
 export default function Navbar() {
   const root = useRef(null);
+  const { enabled } = useMotionPreference();
   const pathname = usePathname();
   const scrolled = useScrolled();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -24,12 +27,13 @@ export default function Navbar() {
     const element = root.current;
     element.dataset.enhanced = "true";
     const media = gsap.matchMedia();
-    media.add(animationConfig.media.motion, () => {
+    media.add("all", () => {
+      if (!enabled) return;
       if (pathname === "/") return; // The homepage hero owns the coordinated entrance.
       gsap.from(".navbar__bar", { y: -12, opacity: 0, duration: 0.65, ease: animationConfig.ease.reveal, clearProps: "transform,opacity" });
     }, root);
     return () => { media.revert(); delete element.dataset.enhanced; };
-  }, { scope: root, dependencies: [pathname], revertOnUpdate: true });
+  }, { scope: root, dependencies: [pathname, enabled], revertOnUpdate: true });
 
   return (
     <header ref={root} className="site-header" data-home={pathname === "/"} data-theme={theme} data-scrolled={scrolled}>
@@ -46,6 +50,7 @@ export default function Navbar() {
         <nav aria-label="Mobile navigation fallback">{navigation.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}<a href={contact.href}>{contact.label}</a></nav>
       </details>
       <MobileMenu open={menuOpen} onClose={closeMenu} pathname={pathname} />
+      <MotionNotice />
     </header>
   );
 }

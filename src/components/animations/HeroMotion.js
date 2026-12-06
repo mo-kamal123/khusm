@@ -3,13 +3,15 @@
 import { useRef } from "react";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { animationConfig } from "@/lib/animation-config";
+import { useMotionPreference } from "@/components/providers/MotionPreferenceProvider";
 
 export default function HeroMotion({ children }) {
   const root = useRef(null);
+  const { enabled } = useMotionPreference();
   useGSAP(() => {
+    if (!enabled) return;
     const media = gsap.matchMedia();
-    media.add({ motion: animationConfig.media.motion, desktop: "(min-width: 80rem)" }, ({ conditions }) => {
-      if (!conditions.motion) return;
+    media.add({ all: "all", desktop: "(min-width: 80rem)" }, ({ conditions }) => {
       const element = root.current;
       const navbar = document.querySelector(".navbar__bar");
       const headline = element.querySelector("h1");
@@ -38,7 +40,7 @@ export default function HeroMotion({ children }) {
       return () => split.revert();
     }, root);
     return () => media.revert();
-  }, { scope: root });
+  }, { scope: root, dependencies: [enabled], revertOnUpdate: true });
 
   return <section ref={root} id="hero" className="hero" data-theme="dark" aria-labelledby="hero-title">{children}</section>;
 }

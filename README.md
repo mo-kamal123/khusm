@@ -15,6 +15,16 @@ Open http://localhost:3000 to review the homepage hero.
 Open http://localhost:3000/design-system to review the preserved dark/light design-system preview.
 Open http://localhost:3000/motion to review the animation components.
 
+### If animations appear disabled
+
+The default is **Full motion**: the hero, menu, and smooth scrolling start automatically, including when the browser reports reduced motion. Visitors can explicitly choose **Reduced motion** or **Use system setting** in the footer. Those saved choices are respected on subsequent visits.
+
+If animations were explicitly disabled, use **Enable motion** in the header notice or select **Full motion** under **Animations** in the footer. The choice is saved in localStorage under `khusm-motion-preference`. **Reduced motion** explicitly disables effects; **Use system setting** follows the browser preference, including live changes. If storage is unavailable, the choice lasts for the current session.
+
+`MotionPreferenceProvider` is the single source for the effective motion setting. Hero, reusable GSAP components, menu, CSS transitions, and Lenis all follow it. Lenis's independent system check is disabled because the provider already applies the system preference or the user's explicit override. This prevents Full motion from enabling GSAP while leaving scrolling disabled. Preference changes clean up and recreate animations through their existing lifecycle hooks.
+
+To verify the default, clear `khusm-motion-preference`, emulate reduced motion in browser developer tools, and reload. Confirm the hero entrance and smooth scrolling start without clicking Enable motion. Choose Use system setting or Reduced motion and reload to verify that explicit choices remain respected. Redeploy after updating the code to apply this change on Vercel.
+
 ```sh
 npm run lint
 npm run build

@@ -8,11 +8,13 @@ import { animationConfig } from "@/lib/animation-config";
 import { navigation, contact } from "@/constants/navigation";
 import { useScrollLock } from "@/components/providers/SmoothScrollProvider";
 import Logo from "@/components/ui/Logo";
+import { useMotionPreference } from "@/components/providers/MotionPreferenceProvider";
 
 export default function MobileMenu({ open, onClose, pathname }) {
   const dialog = useRef(null);
   const release = useRef(null);
   const lockScroll = useScrollLock();
+  const { enabled } = useMotionPreference();
 
   useGSAP(() => {
     const element = dialog.current;
@@ -22,8 +24,8 @@ export default function MobileMenu({ open, onClose, pathname }) {
     }
     if (!element.open) return;
     const media = gsap.matchMedia();
-    media.add({ motion: animationConfig.media.motion, reduced: "(prefers-reduced-motion: reduce)" }, ({ conditions }) => {
-      if (!conditions.motion) {
+    media.add("all", () => {
+      if (!enabled) {
         if (!open) element.close();
         return;
       }
@@ -37,7 +39,7 @@ export default function MobileMenu({ open, onClose, pathname }) {
       }
     }, dialog);
     return () => media.revert();
-  }, { scope: dialog, dependencies: [open, lockScroll], revertOnUpdate: true });
+  }, { scope: dialog, dependencies: [open, lockScroll, enabled], revertOnUpdate: true });
 
   useEffect(() => {
     const element = dialog.current;
