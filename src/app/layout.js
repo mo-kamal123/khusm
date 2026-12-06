@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
+import MotionPreferenceProvider from "@/components/providers/MotionPreferenceProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import "@/styles/globals.css";
@@ -27,12 +28,12 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body>
-        <SmoothScrollProvider>
+        <MotionPreferenceProvider><SmoothScrollProvider>
           <a href="#main-content" className="skip-link">Skip to content</a>
           <Navbar />
           <div id="main-content" tabIndex={-1}>{children}</div>
           <Footer />
-        </SmoothScrollProvider>
+        </SmoothScrollProvider></MotionPreferenceProvider>
       </body>
     </html>
   );
