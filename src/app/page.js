@@ -1,5 +1,6 @@
 import Hero from "@/components/sections/Hero";
+import About from "@/components/sections/About";
 
 export default function Home() {
-  return <main><Hero /></main>;
+  return <main><Hero /><About /></main>;
 }

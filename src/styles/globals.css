@@ -5,6 +5,7 @@
 @import "./motion.css";
 @import "./layout.css";
 @import "./hero.css";
+@import "./about.css";
 
 @theme inline {
   --color-background: var(--background);

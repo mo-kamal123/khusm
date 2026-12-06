@@ -1,6 +1,6 @@
 # KHUSM
 
-Phase 5: homepage hero. The supplied character and background form the centered hero composition. Shared navigation/footer, design system, and motion infrastructure remain available. Phase 6 and later website sections remain deferred.
+Phase 6: About us. An oversized heading and concise company introduction follow the dark hero on a muted sage surface. Phase 7 and later website sections remain deferred.
 
 ## Local development
 
@@ -76,7 +76,7 @@ Empty directories contain `.gitkeep` files so they can be retained in version co
 
 ## Scope
 
-Phase 5 stops at the hero and the requested menu/scroll fixes. Phase 6 (the light About section) and subsequent website sections require separate approval to begin.
+Phase 6 stops at the About section and its navigation integration. Phase 7 (Services) and subsequent website sections require separate approval to begin.
 
 ## Design system usage
 
@@ -144,7 +144,7 @@ Run the development server and visit `/motion`. Scroll through each example; res
 
 The root layout includes one global skip link, `Navbar`, a focusable content target, and the server-rendered `Footer`, all inside the existing smooth-scroll provider. Page components retain their own semantic main landmarks. Page-specific duplicate skip links were removed; preview content remains in place.
 
-`src/constants/navigation.js` is the shared source for desktop, mobile, fallback, and footer links. Current entries lead to the homepage, design-system preview, and motion route. Update this list as real website sections are implemented. No links to unfinished sections or invented contact/social accounts are included. The contact CTA leads to the footer's clearly marked placeholder.
+`src/constants/navigation.js` is the shared source for desktop, mobile, fallback, and footer links. Current entries lead to the homepage, About anchor, design-system preview, and motion route. Update this list as real website sections are implemented. No links to unfinished sections or invented contact/social accounts are included. The contact CTA leads to the footer's clearly marked placeholder.
 
 The sticky header uses the white wordmark on dark at the top of the page and switches to the charcoal wordmark on a light surface after 32px of scrolling. Height remains stable to avoid layout shifts. GSAP handles its entrance; navigation underlines respond to hover, keyboard focus, and the current route. `useScrolled` subscribes to passive scroll events and only re-renders when the threshold changes. Scroll padding keeps anchors clear of the header.
 
@@ -166,8 +166,16 @@ Copy and action targets live in `src/constants/home.js`. Desktop presents a cent
 
 `HeroMotion` owns one coordinated GSAP entrance timeline for navigation, masked headline, supporting text, actions, background, character, and scroll indicator. The navbar skips its independent entrance on the homepage. SplitText rebuilds only the text tween after font/width changes; it does not replay or revert the other timeline elements. Parallax uses a separate nested character wrapper to avoid conflicting transforms. Layout centering uses positioning rather than a transform, so animation cleanup cannot carry a desktop offset into mobile layouts.
 
-The hero's primary action and scroll indicator lead to the existing footer contact placeholder. The secondary action focuses the supporting introduction within the hero. No About, Services, Portfolio, or other later-phase sections are implemented. The next main section can use the light theme to continue the requested dark/light rhythm.
+The hero's primary action leads to the existing footer contact placeholder. Its secondary action and scroll indicator lead to the light About section. Services, Portfolio, and subsequent sections remain deferred.
 
 ### Hero review
 
 Open `/` at 375px, 768px, and 1440px widths. Check centered art, readable text, both actions, image loading, and scroll-driven parallax. Resize repeatedly and navigate away/back to verify the character and controls remain visible. Open/close the mobile menu to inspect the full panel reveal. Wheel-scroll and activate a contact link to verify progressive movement rather than a jump. Test contact navigation from the open menu, touch gestures, keyboard skip links, reduced motion, and JavaScript-disabled rendering.
+
+## About section
+
+`src/components/sections/About.js` contains an oversized About us heading and two short introductory paragraphs, with copy centralized in `src/constants/about.js`. The section uses the mist/sage token (`#e1e8e3`) instead of bright white. The prior image, mission/vision blocks, and decorative details were removed in response to the revised direction.
+
+`AboutMotion` handles a masked heading reveal and subtle staggered copy entrance through the shared motion preference and cleanup hook. No image/parallax animation remains in this section. Static content stays visible when motion or JavaScript is disabled.
+
+The About navigation and hero Explore KHUSM link still target the focusable `#about` section. Review at desktop and mobile widths to check heading size, wrapping, spacing, and scroll navigation.
