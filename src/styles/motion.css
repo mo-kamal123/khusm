@@ -1,0 +1,21 @@
+/* Content is visible in server HTML. Motion is applied only after hydration. */
+.text-reveal { text-wrap: wrap; }
+.parallax { overflow: clip; }
+.magnetic-button { display: inline-flex; }
+.marquee { min-width: 0; }
+.marquee__viewport { overflow: hidden; }
+.marquee__track { display: flex; width: max-content; }
+.marquee__group { display: flex; align-items: center; flex-shrink: 0; justify-content: space-around; gap: var(--space-12); padding-inline-end: var(--space-12); min-width: var(--marquee-width, 0px); }
+.marquee__copy, .marquee__pause { display: none; }
+.marquee[data-running="true"] .marquee__copy { display: flex; }
+.marquee[data-running="true"] .marquee__pause { display: inline-flex; margin-top: var(--space-8); }
+.marquee:not([data-running="true"]) .marquee__track { width: auto; }
+.marquee:not([data-running="true"]) .marquee__group { flex-wrap: wrap; justify-content: flex-start; gap: var(--space-6); padding: 0; }
+.motion-demo__grid { display: grid; gap: var(--space-8); }
+.motion-demo__sample { padding: var(--space-8); border-top: 1px solid var(--border); }
+.motion-demo__sample h3 { font-size: var(--text-subheading); letter-spacing: -0.04em; line-height: 1.2; margin-bottom: var(--space-4); }
+.motion-demo__art { background: var(--color-brand); color: var(--color-charcoal); min-height: 20rem; display: grid; place-items: center; font-size: var(--text-display); font-weight: 500; letter-spacing: -0.06em; }
+.motion-demo__frame { margin-top: var(--space-12); }
+.motion-demo__marquee { font-size: var(--text-subheading); }
+.motion-demo__counter { display: block; font-size: var(--text-display); line-height: 1.2; font-variant-numeric: tabular-nums; }
+@media (min-width: 48rem) { .motion-demo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

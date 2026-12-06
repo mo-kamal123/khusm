@@ -1,14 +1,18 @@
 @import "tailwindcss";
-
-/* Provisional foundation values; the full design system belongs to Phase 2. */
-:root {
-  --background: #fafaf9;
-  --foreground: #171717;
-}
+@import "lenis/dist/lenis.css";
+@import "./tokens.css";
+@import "./ui.css";
+@import "./motion.css";
+@import "./layout.css";
+@import "./hero.css";
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-accent-text: var(--accent-text);
   --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
 }
@@ -25,4 +29,21 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.65;
+}
+
+::selection { background: #27aca2; color: #232323; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), a { touch-action: manipulation; }
+svg { flex-shrink: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

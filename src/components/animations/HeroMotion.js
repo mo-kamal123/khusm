@@ -1,0 +1,44 @@
+"use client";
+
+import { useRef } from "react";
+import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { animationConfig } from "@/lib/animation-config";
+
+export default function HeroMotion({ children }) {
+  const root = useRef(null);
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add({ motion: animationConfig.media.motion, desktop: "(min-width: 80rem)" }, ({ conditions }) => {
+      if (!conditions.motion) return;
+      const element = root.current;
+      const navbar = document.querySelector(".navbar__bar");
+      const headline = element.querySelector("h1");
+      // Keep the shared sequence outside onSplit: font/width changes must only rebuild text.
+      const timeline = gsap.timeline({ paused: true, defaults: { ease: animationConfig.ease.reveal } })
+        .fromTo(navbar, { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0)
+        .fromTo(".hero__eyebrow", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.28)
+        .fromTo(".hero__description", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.65)
+        .fromTo(".hero__actions", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.75)
+        .fromTo(".hero__background", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.2 }, 0.45)
+        .fromTo(".hero__figure", { opacity: 0, y: 55, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1.1 }, 0.6)
+        .fromTo(".hero__bottom", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 1);
+      const split = SplitText.create(headline, {
+        type: "lines", mask: "lines", autoSplit: true, aria: "auto",
+        onSplit(self) {
+          const text = gsap.fromTo(self.lines, { yPercent: 110 }, { yPercent: 0, duration: 0.95, stagger: 0.12, ease: animationConfig.ease.reveal });
+          timeline.add(text, 0.18);
+          return text;
+        },
+      });
+      timeline.play(0);
+      gsap.to(".hero__character-motion", {
+        y: conditions.desktop ? 90 : 30, ease: "none",
+        scrollTrigger: { trigger: element, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+      });
+      return () => split.revert();
+    }, root);
+    return () => media.revert();
+  }, { scope: root });
+
+  return <section ref={root} id="hero" className="hero" data-theme="dark" aria-labelledby="hero-title">{children}</section>;
+}
