@@ -1,7 +1,9 @@
 export const heroContent = {
-  eyebrow: "KHUSM / Software development",
-  headline: ["Engineering ideas", "into digital reality."],
-  description: "We build digital experiences, scalable software, and technology that moves businesses forward.",
-  primaryAction: { label: "Start a project", href: "#contact" },
-  secondaryAction: { label: "Explore KHUSM", href: "#about" },
+  eyebrow: "KHUSM / Independent minds. Shared ambition.",
+  headline: ["Think", "beyond."],
+  strapline: "Software built for what’s next.",
+  description: "We turn ambitious ideas into intelligent software. Thoughtfully designed, carefully engineered, and built to move your business forward.",
+  supporting: "From a spark of possibility to something people can’t imagine living without.",
+  primaryAction: { label: "Start something", href: "#contact" },
+  secondaryAction: { label: "Meet KHUSM", href: "#about" },
 };

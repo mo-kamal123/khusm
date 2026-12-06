@@ -162,15 +162,25 @@ Visit `/` and `/motion`. At desktop width, verify the dark header at the top, li
 
 `src/components/sections/Hero.js` renders the provided `Hero khusm try.png` character and `Teal Arc on Dark Gradient.png` background with Next.js Image. Both assets are decorative and have empty alt text; all meaningful content is real HTML. Original image files remain unchanged. Reserved image areas and responsive sizes prevent layout shifts; both first-screen assets are preloaded.
 
-Copy and action targets live in `src/constants/home.js`. Desktop presents a centered character beneath the two-line headline, with supporting copy and controls at the sides. Tablet and mobile keep the character centered and flow the copy/actions below it. The hero has a full-viewport minimum, expanding naturally on smaller screens to keep content accessible.
+Copy and action targets live in `src/constants/home.js`. The reference-inspired concept uses an oversized split Think / beyond. headline, a taller centered portrait layered in front, staggered side copy, and a softly fading lower edge. The background extends behind the transparent homepage header; a subtle static grain adds texture. Tablet and mobile flow the character and copy vertically. The hero has a full-viewport minimum and expands naturally on smaller screens.
 
-`HeroMotion` owns one coordinated GSAP entrance timeline for navigation, masked headline, supporting text, actions, background, character, and scroll indicator. The navbar skips its independent entrance on the homepage. SplitText rebuilds only the text tween after font/width changes; it does not replay or revert the other timeline elements. Parallax uses a separate nested character wrapper to avoid conflicting transforms. Layout centering uses positioning rather than a transform, so animation cleanup cannot carry a desktop offset into mobile layouts.
+`HeroMotion` owns one coordinated GSAP entrance timeline for navigation, masked character headline, strapline, supporting text, actions, background, character, and scroll indicator. The navbar skips its independent entrance on the homepage. SplitText splits the two visual headline parts separately, preserving the split layout; the h1 has one stable accessible label. Responsive re-splitting only rebuilds its text tween. Parallax uses a separate nested character wrapper to avoid conflicting transforms. Layout centering uses positioning rather than a transform, so animation cleanup cannot carry a desktop offset into mobile layouts.
 
 The hero's primary action leads to the existing footer contact placeholder. Its secondary action and scroll indicator lead to the light About section. Services, Portfolio, and subsequent sections remain deferred.
 
 ### Hero review
 
 Open `/` at 375px, 768px, and 1440px widths. Check centered art, readable text, both actions, image loading, and scroll-driven parallax. Resize repeatedly and navigate away/back to verify the character and controls remain visible. Open/close the mobile menu to inspect the full panel reveal. Wheel-scroll and activate a contact link to verify progressive movement rather than a jump. Test contact navigation from the open menu, touch gestures, keyboard skip links, reduced motion, and JavaScript-disabled rendering.
+
+### Previous hero checkpoint
+
+The complete clean site before this concept is preserved in the local Git tag `checkpoint/hero-before-reference-2026-12-06` (commit `136ecde`). To restore only the previous hero while preserving unrelated later work:
+
+```sh
+git restore --source=checkpoint/hero-before-reference-2026-12-06 -- src/components/sections/Hero.js src/components/animations/HeroMotion.js src/constants/home.js src/styles/hero.css
+```
+
+The checkpoint has not been pushed to a remote. The About section and other global components were not changed for this concept.
 
 ## About section
 
