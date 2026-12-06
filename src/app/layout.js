@@ -1,4 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import "@/styles/globals.css";
 
 const geistSans = Geist({
@@ -14,6 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "KHUSM",
   description: "KHUSM software development company.",
+  icons: { icon: "/images/Khusm-logo.png" },
 };
 
 export default function RootLayout({ children }) {
@@ -22,7 +26,14 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <SmoothScrollProvider>
+          <a href="#main-content" className="skip-link">Skip to content</a>
+          <Navbar />
+          <div id="main-content" tabIndex={-1}>{children}</div>
+          <Footer />
+        </SmoothScrollProvider>
+      </body>
     </html>
   );
 }

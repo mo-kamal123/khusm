@@ -1,0 +1,58 @@
+@theme {
+  --color-brand: #27aca2;
+  --color-charcoal: #232323;
+  --color-paper: #fcfcfc;
+  --text-display: clamp(3.5rem, 8vw, 8rem);
+  --text-heading: clamp(2.25rem, 4.5vw, 4.75rem);
+  --text-subheading: clamp(1.5rem, 2.5vw, 2.5rem);
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
+  --text-label: 0.75rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --ease-standard: cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-space: clamp(4rem, 8vw, 8rem);
+  --container-wide: 90rem;
+  --container-narrow: 52rem;
+  --duration-fast: 180ms;
+  --duration-normal: 300ms;
+  --duration-reveal: 800ms;
+}
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --background: #fcfcfc;
+  --foreground: #232323;
+  --muted: #606866;
+  --border: #ced6d4;
+  --surface: #f0f4f3;
+  --accent-text: #08776f;
+  --brand-hover: #48bcb3;
+  --focus: #08776f;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #232323;
+  --foreground: #fcfcfc;
+  --muted: #b5c1be;
+  --border: #49514e;
+  --surface: #2d3331;
+  --accent-text: #27aca2;
+  --brand-hover: #48bcb3;
+  --focus: #27aca2;
+}
