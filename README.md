@@ -1,6 +1,6 @@
 # KHUSM
 
-Phase 8: Products. A dark, full-width gallery follows Services, with large cards that move horizontally as the user scrolls on desktop. Phase 9 and later website sections remain deferred.
+Phase 10: Development Process. The Products gallery is followed by a light, sticky scroll story covering six stages from Discovery to Deployment & Support. Phase 9 (Technologies) remains deferred.
 
 ## Local development
 
@@ -76,7 +76,7 @@ Empty directories contain `.gitkeep` files so they can be retained in version co
 
 ## Scope
 
-Phase 8 stops at the Products gallery and its navigation integration. Phase 9 (Technologies) and subsequent website sections require separate approval to begin.
+The homepage includes Hero, About, Services, Products, and the authorized Phase 10 Development Process section. Phase 9 (Technologies) and Phase 11 onward remain deferred.
 
 ## Design system usage
 
@@ -168,7 +168,7 @@ Copy and action targets live in `src/constants/home.js`. The hero uses a Softwar
 
 `HeroMotion` owns one coordinated GSAP entrance timeline for navigation, masked character headline, strapline, supporting text, actions, background, character, and scroll indicator. The navbar skips its independent entrance on the homepage. SplitText splits the two visual headline parts separately, preserving the split layout; the h1 has one stable accessible label. Responsive re-splitting only rebuilds its text tween. Parallax uses a separate nested character wrapper to avoid conflicting transforms. Layout centering uses positioning rather than a transform, so animation cleanup cannot carry a desktop offset into mobile layouts.
 
-The hero's primary action leads to the existing footer contact placeholder. Its secondary action and scroll indicator lead to the light About section. The Products gallery follows Services; later sections remain deferred.
+The hero's primary action leads to the existing footer contact placeholder. Its secondary action and scroll indicator lead to the light About section. The Products gallery follows Services, with the Development Process story after it.
 
 ### Hero review
 
@@ -231,3 +231,13 @@ Local placeholder photos are in `public/images/products/`, downloaded from Unspl
 Open `/#products` on a desktop-sized screen and scroll through all four cards, then reverse direction. Check the current-card counter, progress line, image parallax, and complete visibility of the last card. Try Page Down/Up and continue scrolling out of the gallery to the footer. Resize to tablet/mobile or a short window and verify all cards are readable in document flow. Select Reduced motion to check restoration, then Full motion to reactivate the horizontal scene. Navigate to a preview page and return through Products to verify route cleanup.
 
 
+
+## Development process
+
+`src/components/sections/Process.js` follows Products with the six proposed stages: Discovery, Strategy, Design, Development, Quality Assurance, and Deployment & Support. Each stage uses an oversized title and one concise sentence. The desktop stage menu uses large labels and an active underline; mobile uses numbered stage links. Extra headlines, outcomes, and supporting slogans have been removed. Edit the content in `src/constants/process.js`.
+
+The light mist/teal section is inspired by https://sticky-scroll-story.framer.website/: a single sticky viewport keeps the story in place while scroll-linked fades and vertical movement introduce the next chapter. Stage links, the current-stage indicator, and a progress line track the journey. The links use the existing Lenis anchor handling, history, and focus behavior. No wheel interception or additional animation loop is introduced.
+
+`ProcessMotion` uses scoped GSAP/ScrollTrigger with responsive cleanup. Sticky mode runs on desktop/tablet at 768px width and 704px height or above, and on mobile at 375px width and 800px height or above. Narrower/shorter screens, reduced motion, and JavaScript-disabled browsing show all six stages in normal document flow. Static content is server-rendered and all stage descriptions remain in the accessibility tree during animation.
+
+Review `/#process`, scroll through all six stages and back, and select individual stages. Check the final chapter releases into the footer. Review 390x844, 768x1024, and 1280x720, then a short/narrow screen. Toggle Reduced motion and Full motion to verify styles and artificial scroll space are removed/restored. Process is included in shared header, mobile, and footer navigation.

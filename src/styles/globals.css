@@ -8,6 +8,7 @@
 @import "./about.css";
 @import "./services.css";
 @import "./products.css";
+@import "./process.css";
 
 @theme inline {
   --color-background: var(--background);
