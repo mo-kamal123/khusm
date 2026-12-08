@@ -1,20 +1,33 @@
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/ui/Container";
-import Logo from "@/components/ui/Logo";
-import { navigation, contact } from "@/constants/navigation";
-import MotionSettings from "@/components/ui/MotionSettings";
+import FooterWordmark from "@/components/ui/FooterWordmark";
+import SocialIcon from "@/components/ui/SocialIcon";
+import { inter, spaceGrotesk } from "@/lib/fonts";
+
+// Add the real profile URLs here when the social accounts are ready.
+const socials = [
+  { label: "LinkedIn", href: null },
+  { label: "Instagram", href: null },
+  { label: "Facebook", href: null },
+];
 
 export default function Footer() {
   return (
-    <footer className="site-footer" data-theme="dark">
+    <footer className={`site-footer ${spaceGrotesk.variable} ${inter.variable}`} data-theme="dark">
       <Container>
-        <div className="site-footer__grid">
-          <div><Link href="/" className="site-brand" aria-label="KHUSM home"><Logo theme="dark" /></Link><p className="site-footer__description">Software. Thoughtfully engineered.</p></div>
-          <nav aria-label="Footer navigation"><p className="eyebrow">Explore</p><ul>{navigation.map(({ label, href }) => <li key={href}><Link href={href} className="animated-link">{label}</Link></li>)}</ul></nav>
-          <div id="contact" tabIndex={-1}><h2 className="eyebrow">Contact</h2><p className="site-footer__description">{contact.placeholder}</p></div>
+        <div className="site-footer__bar">
+          <p>© 2026 Khusm. All rights reserved.</p>
+          <div className="site-footer__actions">
+            <ul className="site-footer__socials" aria-label="Social media">
+              {socials.map(({ label, href }) => <li key={label}>{href
+                ? <a href={href} className="site-footer__social" aria-label={label} target="_blank" rel="noopener noreferrer"><SocialIcon name={label} /></a>
+                : <span className="site-footer__social" role="img" aria-label={`${label} — profile coming soon`} title={`${label} — profile coming soon`}><SocialIcon name={label} /></span>
+              }</li>)}
+            </ul>
+            <a className="site-footer__top" href="#main-content">Back to top<ArrowUpRight size={16} aria-hidden="true" /></a>
+          </div>
         </div>
-        <div className="site-footer__bottom"><p>© KHUSM. All rights reserved.</p><MotionSettings /><a className="animated-link site-footer__top" href="#main-content">Back to top<ArrowUpRight size={16} aria-hidden="true" /></a></div>
+        <FooterWordmark />
       </Container>
     </footer>
   );

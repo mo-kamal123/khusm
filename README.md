@@ -17,9 +17,9 @@ Open http://localhost:3000/motion to review the animation components.
 
 ### If animations appear disabled
 
-The default is **Full motion**: the hero, menu, and smooth scrolling start automatically, including when the browser reports reduced motion. Visitors can explicitly choose **Reduced motion** or **Use system setting** in the footer. Those saved choices are respected on subsequent visits.
+The default is **Full motion**: the hero, menu, and smooth scrolling start automatically, including when the browser reports reduced motion. Previously saved motion preferences remain respected. The footer preference dropdown has been removed.
 
-If animations were explicitly disabled, use **Enable motion** in the header notice or select **Full motion** under **Animations** in the footer. The choice is saved in localStorage under `khusm-motion-preference`. **Reduced motion** explicitly disables effects; **Use system setting** follows the browser preference, including live changes. If storage is unavailable, the choice lasts for the current session.
+If animations were explicitly disabled, use **Enable motion** in the header notice. The choice is saved in localStorage under `khusm-motion-preference`. Saved **Reduced motion** explicitly disables effects; saved **Use system setting** follows the browser preference, including live changes. If storage is unavailable, the choice lasts for the current session.
 
 `MotionPreferenceProvider` is the single source for the effective motion setting. Hero, reusable GSAP components, menu, CSS transitions, and Lenis all follow it. Lenis's independent system check is disabled because the provider already applies the system preference or the user's explicit override. This prevents Full motion from enabling GSAP while leaving scrolling disabled. Preference changes clean up and recreate animations through their existing lifecycle hooks.
 
@@ -144,7 +144,7 @@ Run the development server and visit `/motion`. Scroll through each example; res
 
 The root layout includes one global skip link, `Navbar`, a focusable content target, and the server-rendered `Footer`, all inside the existing smooth-scroll provider. Page components retain their own semantic main landmarks. Page-specific duplicate skip links were removed; preview content remains in place.
 
-`src/constants/navigation.js` is the shared source for desktop, mobile, fallback, and footer links. Current entries lead to the homepage, About, Services and Products anchors, design-system preview, and motion route. Update this list as real website sections are implemented. No links to unfinished sections or invented contact/social accounts are included. The contact CTA leads to the footer's clearly marked placeholder.
+`src/constants/navigation.js` is the shared source for desktop, mobile, fallback, and footer links. Update this list as real website sections are implemented. The contact CTA uses `/#contact` so it also works from preview routes.
 
 The sticky header uses the white wordmark on dark at the top of the page and switches to the charcoal wordmark on a light surface after 32px of scrolling. Height remains stable to avoid layout shifts. The header slides away during downward scrolling and returns during upward scrolling. It stays visible near the top, when keyboard focus is inside it, and while the mobile menu is open. Small direction thresholds avoid jitter; passive listeners are cleaned up on navigation/unmount. GSAP handles its entrance; navigation underlines respond to hover, keyboard focus, and the current route. `useScrolled` subscribes to passive scroll events and only re-renders when the threshold changes. Scroll padding keeps anchors clear of the header.
 
@@ -152,7 +152,7 @@ Below 1024px, a native modal dialog provides the mobile menu. It includes an acc
 
 The smooth-scroll provider exposes a reference-counted lock through `useScrollLock`. Each lock pauses Lenis and applies a native root overflow lock; releasing the final lock resumes scrolling. Provider recreation after a motion preference change honors existing locks. The mobile menu releases its lock on close, navigation, and unmount. A native details/summary navigation fallback is available before hydration and when JavaScript is disabled.
 
-The footer contains the supplied logo, shared navigation, a contact-details placeholder, copyright, and a back-to-content link. The large closing CTA and detailed contact section remain Phase 11 work.
+The footer uses oversized KHUSM lettering, copyright, social icons, and a back-to-top link. `FooterWordmark` layers a teal masked SVG over dark lettering; pointer movement positions the glow, with keyboard focus and touch feedback also supported. The layout scales to mobile without horizontal overflow. Social profile URLs in `Footer.js` are currently unset, so icons are labeled placeholders rather than fabricated links. The previous footer navigation and animation dropdown are removed.
 
 ### Layout review
 
@@ -168,7 +168,7 @@ Copy and action targets live in `src/constants/home.js`. The hero uses a Softwar
 
 `HeroMotion` owns one coordinated GSAP entrance timeline for navigation, masked character headline, strapline, supporting text, actions, background, character, and scroll indicator. The navbar skips its independent entrance on the homepage. SplitText splits the two visual headline parts separately, preserving the split layout; the h1 has one stable accessible label. Responsive re-splitting only rebuilds its text tween. Parallax uses a separate nested character wrapper to avoid conflicting transforms. Layout centering uses positioning rather than a transform, so animation cleanup cannot carry a desktop offset into mobile layouts.
 
-The hero's primary action leads to the existing footer contact placeholder. Its secondary action and scroll indicator lead to the light About section. The Products gallery follows Services, with the Development Process story after it.
+The hero's primary action leads to the contact section. Its secondary action and scroll indicator lead to the light About section. The Products gallery follows Services, with the Development Process story after it.
 
 ### Hero review
 
@@ -213,13 +213,13 @@ Visit `/#services`, then scroll down and back up through all four items. Verify 
 
 ## Products gallery
 
-`src/components/sections/Products.js` server-renders four large cards from `src/constants/products.js`. Each card has a name, category, description, image, proposed stack, and optional `caseStudyHref`. All current cards are clearly marked Sample concept and do not represent completed projects or client work. Case-study links render only when a real URL is provided; no dummy routes are created.
+`src/components/sections/Products.js` imports the `products` array from `src/constants/products.js` and server-renders five cards: MEDICARD, HR Management System, MEDI FINANCE, MEDICONSULT, and CLINIC MANAGEMENT SYSTEM. Each contains the supplied category and description. “View details” replaces the proposed stack and opens a native modal with the product information, provided features, and a contact action. Modal opening locks background scrolling; Escape or Close restores it. Existing photos remain explicitly labeled illustrative imagery until real product images are supplied.
 
 `ProductsMotion` enables horizontal movement at 1024px width and 704px height or above when full motion is enabled. The full-viewport scene stays in place using CSS sticky positioning while GSAP ScrollTrigger translates the wide card rail. Scroll distance is derived from the actual rail overflow with a 1.15 multiplier, so the final card and trailing gutter remain fully visible. A progress bar and current-card counter track the journey; nested image movement adds subtle horizontal parallax. No extra wheel handlers, scroll lock, or animation-frame loop is added.
 
 Viewport resizing and ScrollTrigger refresh recalculate the travel distance. GSAP matchMedia/useGSAP cleanup restores rail/image transforms, removes artificial scroll space, and returns to normal document flow when changing routes, reducing motion, or crossing a responsive breakpoint. Tablet, mobile, short windows, reduced-motion mode, and JavaScript-disabled browsing use the natural card grid/list. Keyboard Page Down/Up can advance and reverse the desktop gallery through ordinary page scrolling.
 
-Local placeholder photos are in `public/images/products/`, downloaded from Unsplash's image CDN. Replace them and the sample copy when actual product assets are available. Source image identifiers:
+Local placeholder photos are in `public/images/products/`, downloaded from Unsplash's image CDN. Replace them when actual product images are available. Source image identifiers:
 
 - Workspace: `photo-1497366754035-f200968a6e72`
 - Explore: `photo-1500530855697-b586d89ba3ee`
@@ -228,16 +228,24 @@ Local placeholder photos are in `public/images/products/`, downloaded from Unspl
 
 ### Products review
 
-Open `/#products` on a desktop-sized screen and scroll through all four cards, then reverse direction. Check the current-card counter, progress line, image parallax, and complete visibility of the last card. Try Page Down/Up and continue scrolling out of the gallery to the footer. Resize to tablet/mobile or a short window and verify all cards are readable in document flow. Select Reduced motion to check restoration, then Full motion to reactivate the horizontal scene. Navigate to a preview page and return through Products to verify route cleanup.
+Open `/#products` on a desktop-sized screen and scroll through all five cards, then reverse direction. Check the current-card counter, progress line, image parallax, and complete visibility of the last card. Open each details panel, close with Escape, and follow its contact link to verify focus and scroll-lock cleanup. Resize to tablet/mobile or a short window and verify all cards are readable in document flow. Navigate to a preview page and return through Products to verify route cleanup.
 
 
 
 ## Development process
 
-`src/components/sections/Process.js` follows Products with the six proposed stages: Discovery, Strategy, Design, Development, Quality Assurance, and Deployment & Support. Each stage uses an oversized title and one concise sentence. The desktop stage menu uses large labels and an active underline; mobile uses numbered stage links. Extra headlines, outcomes, and supporting slogans have been removed. Edit the content in `src/constants/process.js`.
+`src/components/sections/Process.js` follows Products with six stages: Discovery, Strategy, Design, Development, Quality Assurance, and Deployment & Support. Each stage pairs a title and concise description with an existing placeholder photograph. Edit the text and image paths in `src/constants/process.js`.
 
-The light mist/teal section is inspired by https://sticky-scroll-story.framer.website/: a single sticky viewport keeps the story in place while scroll-linked fades and vertical movement introduce the next chapter. Stage links, the current-stage indicator, and a progress line track the journey. The links use the existing Lenis anchor handling, history, and focus behavior. No wheel interception or additional animation loop is introduced.
+The light mist/teal section is inspired by https://visualsscrolltimeline.framer.website/: alternating text and images sit beside a central numbered timeline. The teal line fills as the reader scrolls, passed markers turn teal, and incoming text sharpens into focus. Images have subtle scroll-linked movement. Numbered links use the existing Lenis anchor handling, history, and focus behavior.
 
-`ProcessMotion` uses scoped GSAP/ScrollTrigger with responsive cleanup. Sticky mode runs on desktop/tablet at 768px width and 704px height or above, and on mobile at 375px width and 800px height or above. Narrower/shorter screens, reduced motion, and JavaScript-disabled browsing show all six stages in normal document flow. Static content is server-rendered and all stage descriptions remain in the accessibility tree during animation.
+`ProcessMotion` uses scoped GSAP/ScrollTrigger with cleanup when motion preferences change. All stages stay in normal document flow. Below 768px, the timeline moves to the left and each stage stacks its text above its image. Reduced motion keeps the functional progress indicator while removing blur and parallax. JavaScript-disabled browsing retains all server-rendered stages.
 
-Review `/#process`, scroll through all six stages and back, and select individual stages. Check the final chapter releases into the footer. Review 390x844, 768x1024, and 1280x720, then a short/narrow screen. Toggle Reduced motion and Full motion to verify styles and artificial scroll space are removed/restored. Process is included in shared header, mobile, and footer navigation.
+Review `/#process`, scroll through all six stages and back, and select numbered markers. Check that the line fills between the first and last marker and follows reverse scrolling. Review desktop, tablet, and narrow mobile layouts. Toggle Reduced motion and Full motion to verify blur and parallax are removed/restored. Process is included in shared header, mobile, and footer navigation.
+
+## Why us
+
+`src/components/sections/WhyUs.js` follows Process with a dark comparison section, teal glow, and two translucent cards. Text is maintained in `src/constants/why-us.js`. `WhyUsMotion` opens the cards apart from the center as the section enters view, then reveals the two circular labels. The animation follows and reverses with scrolling. Below 768px, the cards stack around the labels and use vertical movement. Reduced motion and JavaScript-disabled browsing show the complete comparison without animation. Review `/#why-us` on desktop/mobile, reverse scroll, resize, and toggle motion preferences.
+
+## Contact
+
+`src/components/sections/Contact.js` follows Why us with a light sage background, large Space Grotesk heading to the left of the inquiry form, and a stacked mobile layout. `src/constants/contact.js` contains the heading and service choices. The transparent “Send Your Message” button has an expanding underline and arrow movement on hover/focus, plus a repeatable arrow animation on valid submission. The form validates name, email, service, and project details, then displays a local message preview with focus moved to the preview. Per the current test-only scope, nothing is sent or stored and no delivery success is claimed. Connect a delivery service when real contact details are provided. `ContactMotion` adds scoped entrance reveals and respects the shared motion setting. Header, menu, hero, and footer contact links reach the section; `#contact` appears only once. Review `/#contact` at desktop/mobile sizes and check validation, keyboard service selection, button animations, preview, and navigation from `/motion`.

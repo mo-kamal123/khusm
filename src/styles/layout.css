@@ -29,21 +29,30 @@ html.scroll-locked { overflow: hidden; }
 .mobile-menu__number { color: var(--muted); font: var(--text-label)/1.5 var(--font-geist-mono), monospace; letter-spacing: 0; }
 .mobile-menu__contact { margin-top: var(--space-8); }
 .mobile-menu__note { margin-top: var(--space-8); color: var(--muted); font-size: 0.875rem; }
-.site-footer { background: var(--background); color: var(--foreground); padding-block: clamp(3rem, 6vw, 6rem) var(--space-6); }
-.site-footer__grid { display: grid; gap: var(--space-12); }
-.site-footer__grid .eyebrow { margin-bottom: var(--space-4); }
-.site-footer__grid nav li + li { margin-top: var(--space-3); }
-.site-footer__description { margin-top: var(--space-4); max-width: 20rem; color: var(--muted); font-size: 0.9375rem; }
-.site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-6); margin-top: var(--space-16); padding-top: var(--space-6); border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; }
-.site-footer__top { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 2.75rem; }
+.site-footer { overflow: clip; padding-top: clamp(1.5rem, 3vw, 3rem); background: #0c0c0e; color: #a4a4ac; font-family: var(--font-inter), Arial, sans-serif; }
+.site-footer__bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; padding-top: 1rem; border-top: 1px solid #ffffff20; font-size: 0.8125rem; }
+.site-footer__actions { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(1rem, 3vw, 3rem); }
+.site-footer__socials { display: flex; align-items: center; gap: 0.5rem; }
+.site-footer__social { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid #ffffff20; border-radius: 50%; color: #b9b9c0; transition: color 250ms, border-color 250ms, transform 250ms; }
+.site-footer__top { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; color: inherit; transition: color 250ms; }
+.site-footer__wordmark { --glow-x: 50%; --glow-y: 50%; position: relative; display: block; margin-top: clamp(1.5rem, 3vw, 3rem); line-height: 0; }
+.site-footer__letters { display: block; width: 100%; height: auto; overflow: visible; }
+.site-footer__letters text { font-family: var(--font-space-grotesk), Arial, sans-serif; font-size: 360px; font-weight: 700; letter-spacing: -24px; stroke: #ffffff15; stroke-width: 0.6px; }
+.site-footer__letters--glow { position: absolute; inset: 0; opacity: 0; pointer-events: none; mask-image: radial-gradient(circle clamp(5rem, 19vw, 22rem) at var(--glow-x) var(--glow-y), #000 0%, #000b 25%, transparent 75%); transition: opacity 400ms; }
+.site-footer__letters--glow text { fill: #62b5af; stroke: #8ad5cc55; }
+.site-footer__wordmark:focus-visible { outline: 1px solid #27aca2; outline-offset: 4px; }
+.site-footer__wordmark:focus-visible .site-footer__letters--glow, .site-footer__wordmark:active .site-footer__letters--glow { opacity: 1; }
+@media (hover: hover) {
+  .site-footer__wordmark:hover .site-footer__letters--glow { opacity: 1; }
+  .site-footer__social:hover { color: #62b5af; border-color: #62b5af88; transform: translateY(-3px); }
+  .site-footer__top:hover { color: #62b5af; }
+}
+@media (max-width: 479px) { .site-footer__bar { gap: 0.75rem; } .site-footer__actions { width: 100%; justify-content: space-between; } }
 .skip-link { z-index: 60; }
 #main-content:focus { outline: none; }
 .motion-notice { border-top: 1px solid var(--border); font-size: 0.75rem; }
 .motion-notice > .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .motion-notice button { min-height: 2.75rem; color: var(--accent-text); cursor: pointer; font-weight: 500; }
-.motion-settings { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
-.motion-settings select { border: 1px solid var(--border); background: var(--background); color: var(--foreground); min-height: 2.75rem; padding: 0.5rem; font: inherit; }
-@media (min-width: 48rem) { .site-footer__grid { grid-template-columns: 1.3fr 1fr 1fr; gap: var(--space-8); } }
 @media (min-width: 64rem) {
   :root { --header-height: 6rem; }
   .site-header .logo { width: 10rem; }

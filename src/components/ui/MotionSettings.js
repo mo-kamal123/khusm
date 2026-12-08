@@ -11,18 +11,3 @@ export function MotionNotice() {
     </div>
   );
 }
-
-export default function MotionSettings() {
-  const { preference, system, ready, setPreference } = useMotionPreference();
-  return (
-    <div className="motion-settings">
-      <label htmlFor="motion-preference">Animations</label>
-      <select id="motion-preference" aria-label="Animation preference" value={preference} onChange={(event) => setPreference(event.target.value)}>
-        <option value="system">Use system setting</option>
-        <option value="full">Full motion</option>
-        <option value="reduced">Reduced motion</option>
-      </select>
-      {ready && preference === "system" && <span className="sr-only">System setting: {system === "reduced" ? "reduced motion" : "full motion"}.</span>}
-    </div>
-  );
-}

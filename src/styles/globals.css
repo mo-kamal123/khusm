@@ -9,6 +9,8 @@
 @import "./services.css";
 @import "./products.css";
 @import "./process.css";
+@import "./why-us.css";
+@import "./contact.css";
 
 @theme inline {
   --color-background: var(--background);

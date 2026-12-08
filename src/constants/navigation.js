@@ -11,6 +11,5 @@ export const navigation = [
 
 export const contact = {
   label: "Let’s talk",
-  href: "#contact",
-  placeholder: "Contact details will be added here soon.",
+  href: "/#contact",
 };
