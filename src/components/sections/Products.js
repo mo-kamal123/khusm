@@ -18,15 +18,17 @@ export default function Products() {
         <div className="products__window">
           <div className="products__rail">
             {products.map((product, index) => (
-              <article key={product.id} className="product-card" aria-labelledby={`product-${product.id}-title`}>
+              <article key={product.id} className="product-card" data-image-type={product.imageType} data-long-name={product.name.length > 18} aria-labelledby={`product-${product.id}-title`}>
                 <div className="product-card__media">
                   <Image src={product.image} alt="" fill sizes="(min-width: 1024px) 72vw, (min-width: 768px) 50vw, 100vw" className="product-card__image" />
-                  <span className="product-card__badge">Illustrative image</span>
                   <span className="product-card__number">{String(index + 1).padStart(2, "0")} / {total}</span>
                 </div>
                 <div className="product-card__information">
                   <div className="product-card__identity"><p className="product-card__category">{product.category}</p><h3 id={`product-${product.id}-title`}>{product.name}</h3></div>
-                  <div className="product-card__details"><p>{product.description}</p><ProductDetails product={product} /></div>
+                  <div className="product-card__details">
+                    <p className="product-card__description">{product.description}</p>
+                    <ProductDetails product={product} />
+                  </div>
                 </div>
               </article>
             ))}

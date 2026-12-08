@@ -47,6 +47,7 @@ export default function ProductsMotion({ children, className = "" }) {
         },
       });
       cards.forEach((card) => {
+        if (card.dataset.imageType === "system") return;
         gsap.fromTo(card.querySelector(".product-card__image"), { xPercent: -3, scale: 1.08 }, {
           xPercent: 3, scale: 1.08, ease: "none",
           scrollTrigger: { trigger: card, containerAnimation: movement, start: "left right", end: "right left", scrub: true },

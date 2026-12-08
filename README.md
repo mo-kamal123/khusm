@@ -219,7 +219,15 @@ Visit `/#services`, then scroll down and back up through all four items. Verify 
 
 Viewport resizing and ScrollTrigger refresh recalculate the travel distance. GSAP matchMedia/useGSAP cleanup restores rail/image transforms, removes artificial scroll space, and returns to normal document flow when changing routes, reducing motion, or crossing a responsive breakpoint. Tablet, mobile, short windows, reduced-motion mode, and JavaScript-disabled browsing use the natural card grid/list. Keyboard Page Down/Up can advance and reverse the desktop gallery through ordinary page scrolling.
 
-Local placeholder photos are in `public/images/products/`, downloaded from Unsplash's image CDN. Replace them when actual product images are available. Source image identifiers:
+Product cards use five locally stored, related Pexels photos. Images remain labeled illustrative rather than actual product screenshots. Titles stay on one line, the details action aligns right, and desktop information rows have equal reserved height so all gallery images align. Sources:
+
+- MEDICARD: [doctor and patient consultation](https://www.pexels.com/photo/a-doctor-talking-to-a-patient-while-holding-a-tablet-4266936/)
+- HR Management System: [team planning](https://www.pexels.com/photo/3184292/)
+- MEDI FINANCE: [financial charts on a laptop](https://www.pexels.com/photo/black-and-silver-laptop-with-stock-market-display-on-screen-6770609/)
+- MEDICONSULT: [doctors reviewing a tablet](https://www.pexels.com/photo/doctors-standing-with-tablet-5452187/)
+- Clinic Management System: [doctor with a tablet](https://www.pexels.com/photo/doctor-sitting-with-tablet-19963125/)
+
+Earlier Unsplash images remain in `public/images/products/` for other sections. Source image identifiers:
 
 - Workspace: `photo-1497366754035-f200968a6e72`
 - Explore: `photo-1500530855697-b586d89ba3ee`
@@ -245,6 +253,12 @@ Review `/#process`, scroll through all six stages and back, and select numbered 
 ## Why us
 
 `src/components/sections/WhyUs.js` follows Process with a dark comparison section, teal glow, and two translucent cards. Text is maintained in `src/constants/why-us.js`. `WhyUsMotion` opens the cards apart from the center as the section enters view, then reveals the two circular labels. The animation follows and reverses with scrolling. Below 768px, the cards stack around the labels and use vertical movement. Reduced motion and JavaScript-disabled browsing show the complete comparison without animation. Review `/#why-us` on desktop/mobile, reverse scroll, resize, and toggle motion preferences.
+
+## About image and logo showcase
+
+About pairs its existing copy with `public/images/about/team.jpg` ([photo source](https://www.pexels.com/photo/3184292/)). A dark text layer reveals from left to right over the large About us heading as the reader scrolls; image movement is also scroll-linked. The base heading remains readable, and reduced motion shows the complete layer without animation.
+
+`LogoSlider` follows About with a dark, continuous white-logo showcase. `src/constants/logos.js` holds six fictional test wordmarks, not client claims. Logos grow toward the center and shrink toward the sides. The existing GSAP ticker drives the loop; it pauses offscreen, on hover, and through the accessible pause button. Duplicate marks are hidden from assistive technology. Reduced-motion and JavaScript-disabled modes show a manually scrollable row. Review desktop/mobile, center scaling, pause/resume, responsive resizing, and motion preference cleanup.
 
 ## Contact
 

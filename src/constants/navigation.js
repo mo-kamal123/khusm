@@ -1,12 +1,10 @@
-// Only live routes/anchors are listed. Replace preview entries as later phases land.
+// Public website navigation.
 export const navigation = [
   { label: "Overview", href: "/" },
   { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
   { label: "Products", href: "/#products" },
   { label: "Process", href: "/#process" },
-  { label: "Design system", href: "/design-system" },
-  { label: "Motion", href: "/motion" },
 ];
 
 export const contact = {

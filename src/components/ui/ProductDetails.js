@@ -24,7 +24,7 @@ export default function ProductDetails({ product }) {
     <button type="button" className="product-card__action" onClick={openDetails} aria-haspopup="dialog" aria-controls={`details-${product.id}`} aria-label={`View details: ${product.name}`}>View details<ArrowUpRight size={17} aria-hidden="true" /></button>
     <dialog ref={dialog} id={`details-${product.id}`} className="product-details" data-lenis-prevent aria-labelledby={`details-${product.id}-title`} onClose={closeDetails}>
       <button type="button" className="product-details__close" aria-label="Close product details" onClick={() => dialog.current.close()}><X size={22} aria-hidden="true" /></button>
-      <div className="product-details__media"><Image src={product.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" /></div>
+      <div className="product-details__media" data-image-type={product.imageType}><Image src={product.detailImage || product.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" /></div>
       <div className="product-details__body">
         <p className="product-card__category">{product.category}</p>
         <h2 id={`details-${product.id}-title`}>{product.name}</h2>
