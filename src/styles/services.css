@@ -1,5 +1,9 @@
 .services { --background: #080b0a; --services-row-size: clamp(7rem, 13svh, 9rem); --services-focus: 46svh; --services-header-offset: var(--header-height); font-family: var(--font-inter), Arial, sans-serif; padding-block: clamp(4rem, 6vw, 6rem); }
 html[data-motion="reduced"] .services { --services-header-offset: calc(var(--header-height) + 2.75rem); }
+@media (max-height: 33.999rem) { .services:has(.services__showcase[data-enhanced="true"]) { padding-bottom: max(2rem, calc(35svh - var(--services-row-size) / 2)); } }
+.services[data-sequence-frame="true"] { min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--services-header-offset) + 1rem) 1.5rem; }
+.services[data-sequence-frame="true"] .services__header { padding-bottom: clamp(1.5rem, 3svh, 2rem); }
+.services[data-sequence-frame="true"] .services__showcase { --services-row-size: clamp(6rem, 11svh, 7.5rem); }
 .services__header { display: grid; grid-template-columns: 27% 63%; justify-content: space-between; align-items: start; padding-bottom: clamp(2.5rem, 5vw, 5rem); }
 .services__heading { min-width: 0; }
 .services__eyebrow { font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
@@ -8,6 +12,8 @@ html[data-motion="reduced"] .services { --services-header-offset: calc(var(--hea
 .services__introduction { max-width: 42rem; font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.5; margin-top: var(--space-4); }
 .services__showcase { display: grid; grid-template-columns: 27% 63%; justify-content: space-between; }
 .services__preview-column { min-width: 0; }
+.services__showcase[data-scroll-sequence="true"] { background: var(--background); }
+.services__showcase[data-scroll-sequence="true"] .services__preview { position: relative; top: 0; }
 .services__preview { position: sticky; top: calc(var(--services-header-offset) + 4rem); aspect-ratio: 1; overflow: hidden; border-radius: 1.25rem; background: #16201c; }
 .services__panel { position: absolute; inset: 0; margin: 0; opacity: 0; transform: translateY(8%); pointer-events: none; transition: transform 700ms var(--ease-standard), opacity 500ms var(--ease-standard); }
 .services__panel[data-position="before"] { transform: translateY(-8%); }
@@ -39,4 +45,21 @@ html[data-motion="reduced"] .services { --services-header-offset: calc(var(--hea
   .services__panel figcaption { max-width: 32rem; font-size: 0.8125rem; bottom: 1rem; left: 1rem; right: 1rem; }
   .services__link { font-size: clamp(1.5rem, 6.5vw, 2.5rem); }
   .services__item[data-active="true"] .services__link { transform: translateX(0.5rem); }
+  .services__showcase[data-scroll-sequence="true"] { --services-row-size: 4.5rem; --services-preview-height: clamp(7rem, 20svh, 10rem); }
+  .services[data-sequence-frame="true"] .services__showcase { --services-row-size: 4.5rem; }
+  .services__showcase[data-scroll-sequence="true"] .services__preview { margin-bottom: 1.5rem; box-shadow: none; }
+  .services__showcase[data-scroll-sequence="true"] .services__item { padding-block: 0.5rem; }
+  .services__showcase[data-scroll-sequence="true"] .services__link { font-size: clamp(1.25rem, 5.6vw, 1.75rem); }
 }
+@media (max-width: 767px) and (min-height: 34rem) and (max-height: 43.75rem) {
+  .services[data-sequence-frame="true"] { padding-block: calc(var(--services-header-offset) + 0.5rem) 1rem; }
+  .services[data-sequence-frame="true"] .services__header { gap: 0.75rem; padding-bottom: 1rem; }
+  .services[data-sequence-frame="true"] .services__heading h2 { font-size: 1.5rem; line-height: 1.1; }
+  .services[data-sequence-frame="true"] .services__introduction { font-size: 1rem; line-height: 1.35; margin-top: 0.5rem; }
+  .services[data-sequence-frame="true"] .services__showcase { --services-row-size: 3rem; --services-preview-height: clamp(5.5rem, 16svh, 7rem); }
+  .services[data-sequence-frame="true"] .services__preview { margin-bottom: 0.75rem; }
+  .services[data-sequence-frame="true"] .services__image-index { display: none; }
+  .services[data-sequence-frame="true"] .services__panel figcaption { font-size: 0.75rem; line-height: 1.35; bottom: 0.75rem; }
+  .services[data-sequence-frame="true"] .services__link { font-size: 1.0625rem; padding-block: 0.25rem; }
+}
+.services-scene { position: relative; display: flow-root; isolation: isolate; background: #080b0a; }

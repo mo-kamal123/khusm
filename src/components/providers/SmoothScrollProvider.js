@@ -51,7 +51,7 @@ export default function SmoothScrollProvider({ children }) {
           if (!region) return true;
           const bounds = region.getBoundingClientRect();
           const readingLine = window.innerHeight * 0.46;
-          if (bounds.top <= readingLine && bounds.bottom >= readingLine) {
+          if (region.dataset.scrollSequence !== "true" && bounds.top <= readingLine && bounds.bottom >= readingLine) {
             input.deltaY *= animationConfig.services.wheelMultiplier;
           }
           return true;
@@ -81,7 +81,7 @@ export default function SmoothScrollProvider({ children }) {
         const startScroll = () => {
           if (state.current.instance !== lenis || state.current.locks.size) return;
           if (location.hash !== url.hash) history.pushState(history.state, "", url.hash);
-          lenis.scrollTo(target, {
+          lenis.scrollTo(target.dataset.serviceScroll ? Number(target.dataset.serviceScroll) : target, {
             lerp: 0, duration: 1.25, easing: (t) => 1 - Math.pow(1 - t, 4),
             onComplete: () => {
               restoreFocusTarget?.();

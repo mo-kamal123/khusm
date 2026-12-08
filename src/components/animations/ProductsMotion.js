@@ -30,6 +30,7 @@ export default function ProductsMotion({ children, className = "" }) {
         x: () => -travel, ease: "none",
         scrollTrigger: {
           trigger: element, start: "top top", end: () => `+=${scrollDistance}`,
+          refreshPriority: -10,
           scrub: 0.65, invalidateOnRefresh: true,
           onRefreshInit: measure,
           onUpdate: (self) => {

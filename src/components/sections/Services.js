@@ -5,6 +5,7 @@ import { inter, spaceGrotesk } from "@/lib/fonts";
 
 export default function Services() {
   return (
+    <div className="services-scene">
     <Section theme="dark" id="services" className={`services ${spaceGrotesk.variable} ${inter.variable}`} aria-labelledby="services-title" tabIndex={-1}>
       <div className="services__header">
         <p className="services__eyebrow">02 / Our services</p>
@@ -15,5 +16,6 @@ export default function Services() {
       </div>
       <ServicesShowcase items={servicesContent.items} />
     </Section>
+    </div>
   );
 }

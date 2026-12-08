@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 export default function ServicesShowcase({ items }) {
   const root = useRef(null);
@@ -17,7 +17,7 @@ export default function ServicesShowcase({ items }) {
       const headerHeight = document.querySelector(".site-header")?.getBoundingClientRect().height ?? 80;
       const readingLine = window.innerWidth >= 768
         ? window.innerHeight * 0.46
-        : headerHeight + preview.getBoundingClientRect().height + 32 + rows[0].getBoundingClientRect().height / 2;
+        : Math.min(window.innerHeight * 0.65, headerHeight + preview.getBoundingClientRect().height + 32 + rows[0].getBoundingClientRect().height / 2);
       let closest = 0;
       let distance = Infinity;
       rows.forEach((row, index) => {
@@ -27,13 +27,58 @@ export default function ServicesShowcase({ items }) {
       });
       setActiveIndex((previous) => previous === closest ? previous : closest);
     };
-    // Activation is functional, so it remains enabled when decorative motion is reduced.
-    ScrollTrigger.create({
-      trigger: element, start: "top bottom", end: "bottom top",
-      onUpdate: updateActive, onRefresh: updateActive,
+    const media = gsap.matchMedia();
+    // Active-service progression remains functional with reduced motion.
+    media.add({ all: "all", sequence: "(min-height: 34rem)", mobile: "(max-width: 767px)" }, (context) => {
+      if (!context.conditions.sequence) {
+        ScrollTrigger.create({ trigger: element, start: "top bottom", end: "bottom top", onUpdate: updateActive, onRefresh: updateActive });
+        return;
+      }
+      element.dataset.scrollSequence = "true";
+      const section = element.closest(".services");
+      section.dataset.sequenceFrame = "true";
+      let activationRange = 1;
+      const updateSequence = (self) => {
+        const index = Math.min(items.length - 1, Math.floor(self.progress / activationRange * items.length));
+        setActiveIndex((previous) => previous === index ? previous : index);
+      };
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top top",
+        end: () => `+=${Math.max(180, window.innerHeight * 0.2) * items.length}`,
+        pin: section,
+        pinSpacing: true,
+        refreshPriority: 10,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: updateSequence,
+        onRefresh: (self) => {
+          const pinnedHeight = section.getBoundingClientRect().height;
+          activationRange = Math.min(1, Math.max(0.25, 1 - Math.max(0, window.innerHeight - pinnedHeight) / (self.end - self.start)));
+          rows.forEach((row, index) => { row.dataset.serviceScroll = String(self.start + (index + 0.25) / items.length * activationRange * (self.end - self.start)); });
+          updateSequence(self);
+        },
+      });
+      const refreshFrame = requestAnimationFrame(() => { ScrollTrigger.sort(); ScrollTrigger.refresh(); });
+      return () => {
+        cancelAnimationFrame(refreshFrame);
+        delete element.dataset.scrollSequence;
+        delete section.dataset.sequenceFrame;
+        rows.forEach((row) => delete row.dataset.serviceScroll);
+      };
     });
-    return () => { delete element.dataset.enhanced; };
-  }, { scope: root });
+    return () => { media.revert(); delete element.dataset.enhanced; };
+  }, { scope: root, dependencies: [items] });
+
+  function navigateService(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const row = event.currentTarget.closest(".services__item");
+    if (!row.dataset.serviceScroll) return;
+    event.preventDefault();
+    history.pushState(history.state, "", `#${row.id}`);
+    window.scrollTo({ top: Number(row.dataset.serviceScroll), behavior: "instant" });
+    row.focus({ preventScroll: true });
+  }
 
   return (
     <div ref={root} className="services__showcase" data-active-index={activeIndex}>
@@ -53,7 +98,7 @@ export default function ServicesShowcase({ items }) {
         {items.map((service, index) => (
           <article key={service.id} id={service.id} className="services__item" data-active={index === activeIndex} tabIndex={-1} aria-labelledby={`${service.id}-title`}>
             <div>
-              <h3 id={`${service.id}-title`}><a href={`#${service.id}`} className="services__link" aria-current={index === activeIndex ? "true" : undefined}><span>{service.title}</span><sup aria-hidden="true">{`{${String(index + 1).padStart(2, "0")}}`}</sup></a></h3>
+              <h3 id={`${service.id}-title`}><a href={`#${service.id}`} onClick={navigateService} className="services__link" aria-current={index === activeIndex ? "true" : undefined}><span>{service.title}</span><sup aria-hidden="true">{`{${String(index + 1).padStart(2, "0")}}`}</sup></a></h3>
               <p className="services__item-description">{service.description}</p>
             </div>
           </article>
