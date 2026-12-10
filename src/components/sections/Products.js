@@ -30,7 +30,7 @@ export default function Products() {
                     <ProductDetails product={product} />
                   </div>
                 </div>
-              </article>
+              </article>     
             ))}
           </div>
         </div>

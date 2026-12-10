@@ -3,6 +3,7 @@ import Container from "@/components/ui/Container";
 import FooterWordmark from "@/components/ui/FooterWordmark";
 import SocialIcon from "@/components/ui/SocialIcon";
 import { inter, spaceGrotesk } from "@/lib/fonts";
+import { footerContent } from "@/constants/footer";
 
 // Add the real profile URLs here when the social accounts are ready.
 const socials = [
@@ -15,6 +16,16 @@ export default function Footer() {
   return (
     <footer className={`site-footer ${spaceGrotesk.variable} ${inter.variable}`} data-theme="dark">
       <Container>
+        <div className="site-footer__contact" aria-label="Contact information">
+          <div className="site-footer__info">
+            <p>{footerContent.location}</p>
+            <p className="site-footer__hours">{footerContent.workingDays} · {footerContent.workingHours}</p>
+          </div>
+          <div className="site-footer__links">
+            <a href={`mailto:${footerContent.email}`}>{footerContent.email}</a>
+            <a href={`tel:${footerContent.phone.replace(/[^+\d]/g, "")}`}>{footerContent.phone}</a>
+          </div>
+        </div>
         <div className="site-footer__bar">
           <p>© 2026 Khusm. All rights reserved.</p>
           <div className="site-footer__actions">

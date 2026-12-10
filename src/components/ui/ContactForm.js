@@ -18,14 +18,14 @@ export default function ContactForm({ services }) {
   return (
     <form className="contact__form" onSubmit={reviewInquiry} aria-label="Project inquiry">
       <div className="contact__fields">
-        <label className="contact__field"><span>Your name <span aria-hidden="true">*</span></span><input name="name" autoComplete="name" placeholder="How should we call you?" required maxLength={120} pattern=".*\S.*" /></label>
+        <label className="contact__field"><span>Your name <span aria-hidden="true">*</span></span><input name="name" autoComplete="name" placeholder="Full name" required maxLength={120} pattern=".*\S.*" /></label>
         <label className="contact__field"><span>Work email <span aria-hidden="true">*</span></span><input type="email" name="email" autoComplete="email" placeholder="you@company.com" required maxLength={254} /></label>
       </div>
       <fieldset className="contact__services">
         <legend>I’m interested in <span aria-hidden="true">*</span></legend>
         <div className="contact__options">{services.map((service) => <label className="contact__option" key={service}><input type="radio" name="service" value={service} required /><span>{service}</span></label>)}</div>
       </fieldset>
-      <label className="contact__field contact__message"><span>A little about your project <span aria-hidden="true">*</span></span><textarea name="message" rows={3} placeholder="The idea, the challenge, or what you’d love to create…" required minLength={10} maxLength={5000} /></label>
+      <label className="contact__field contact__message"><span>Your project <span aria-hidden="true">*</span></span><textarea name="message" rows={4} placeholder="Tell us what you’d like to build…" required minLength={10} maxLength={5000} /></label>
       <div className="contact__actions">
         <button type="submit" className="button contact__submit">
           <span key={`label-${submission}`} className="contact__submit-label" data-animate={submission > 0}>Send Your Message</span>
