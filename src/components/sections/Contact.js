@@ -9,7 +9,6 @@ import { inter, spaceGrotesk } from "@/lib/fonts";
 export default function Contact() {
   return (
     <ContactMotion className={`${spaceGrotesk.variable} ${inter.variable}`}>
-      <Image src={contactLogo} alt="" aria-hidden="true" sizes="(max-width: 767px) 65vw, 36vw" className="contact__watermark" />
       <Container className="contact__layout">
         <header className="contact__heading">
           <p className="contact__eyebrow">{contactContent.eyebrow}</p>
@@ -18,7 +17,10 @@ export default function Contact() {
           </div>
           <p className="contact__description">Have an idea in mind? Tell us a little about it, and let’s figure out the next step together.</p>
         </header>
-        <ContactForm services={contactContent.services} />
+        <div className="contact__form-scene">
+          <Image src={contactLogo} alt="" aria-hidden="true" sizes="(max-width: 767px) 90vw, 45vw" className="contact__watermark" />
+          <ContactForm services={contactContent.services} />
+        </div>
       </Container>
     </ContactMotion>
   );
