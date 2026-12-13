@@ -8,6 +8,7 @@ html.scroll-locked { overflow: hidden; }
 .site-brand { display: inline-flex; align-items: center; flex-shrink: 0; }
 .site-header .logo { width: 9rem; }
 .desktop-navigation, .navbar__contact, .navbar__toggle { display: none; }
+.navbar__contact.button, .mobile-menu__contact.button { color: #fff; }
 .navbar__link { display: inline-flex; align-items: center; position: relative; min-height: 2.75rem; font-size: 1.0625rem; color: var(--foreground); }
 .navbar__link::after { content: ""; position: absolute; bottom: 0.4rem; left: 0; width: 100%; height: 1px; background: var(--accent-text); transform: scaleX(0); transform-origin: left; transition: transform var(--duration-normal) var(--ease-standard); }
 .navbar__link:hover::after, .navbar__link:focus-visible::after, .navbar__link[aria-current="page"]::after { transform: scaleX(1); }
