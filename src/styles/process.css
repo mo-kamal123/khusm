@@ -2,8 +2,8 @@
 .process__inner { padding-block: clamp(4rem, 7vw, 7rem); }
 .process__heading { max-width: 44rem; }
 .process__eyebrow { color: #08776f; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.14em; margin-bottom: 1rem; }
-.process__heading h2 { max-width: 16ch; font-family: var(--font-space-grotesk), Arial, sans-serif; font-size: clamp(2.5rem, 4.5vw, 4.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.05em; text-wrap: balance; }
-.process__timeline { position: relative; margin-top: clamp(3rem, 7vw, 7rem); }
+.process__heading h2 { max-width: 16ch; color: #232323; font-family: var(--font-space-grotesk), Arial, sans-serif; font-size: clamp(2.5rem, 4.8vw, 5rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.05em; text-wrap: balance; }
+.process__timeline { position: relative; margin-top: clamp(1rem, 2vw, 2rem); }
 .process__line { position: absolute; z-index: 0; left: calc(50% - 1px); top: var(--process-line-start, calc(var(--process-row-space) / 2)); height: var(--process-line-length, calc(100% - var(--process-row-space))); width: 2px; background: #b0c2b6; pointer-events: none; }
 .process__line > span { display: block; width: 100%; height: 100%; background: #08776f; transform: scaleY(var(--process-progress)); transform-origin: top; }
 .process__step { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(6rem, 13vw, 12rem) minmax(0, 1fr); align-items: center; min-height: var(--process-row-space); scroll-margin-top: calc(55svh - var(--header-height) - 1.5rem - var(--process-row-space) / 2); }
@@ -23,8 +23,7 @@
 .process__step:focus-visible .process__marker { outline: 2px solid #08776f; outline-offset: 5px; }
 @media (max-width: 47.999rem) {
   .process__inner { padding-block: 4rem; }
-  .process__heading h2 { font-size: clamp(2.25rem, 10vw, 3.5rem); }
-  .process__timeline { margin-top: 3rem; }
+  .process__timeline { margin-top: 1rem; }
   .process__line { left: 1.125rem; top: var(--process-line-start, 1.125rem); height: var(--process-line-length, calc(100% - 2.25rem)); }
   .process__step { grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 1.25rem; row-gap: 1.5rem; min-height: 0; padding-bottom: 4rem; align-items: start; scroll-margin-top: calc(55svh - var(--header-height) - 1.5rem - 1.125rem); }
   .process__step:last-child { padding-bottom: 0; }
