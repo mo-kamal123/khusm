@@ -11,7 +11,8 @@ export default function HeroMotion({ children, className = "" }) {
   useGSAP(() => {
     if (!enabled) return;
     const media = gsap.matchMedia();
-    media.add({ all: "all", desktop: "(min-width: 80rem)" }, ({ conditions }) => {
+    // Resize should refresh scroll distances without replaying the entrance.
+    media.add("all", () => {
       const element = root.current;
       const navbar = document.querySelector(".navbar__bar");
       const headlineParts = element.querySelectorAll(".hero__headline-part");
@@ -22,8 +23,8 @@ export default function HeroMotion({ children, className = "" }) {
         .fromTo(".hero__strapline", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.5)
         .fromTo(".hero__description", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.65)
         .fromTo(".hero__actions", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.75)
-        .fromTo(".hero__background", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.2 }, 0.45)
-        .fromTo(".hero__figure", { opacity: 0, y: 55, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1.1 }, 0.6)
+        .fromTo(".hero__background", { opacity: 0 }, { opacity: 1, duration: 1.2 }, 0.45)
+        .fromTo(".hero__figure", { opacity: 0 }, { opacity: 1, duration: 1.1 }, 0.6)
         .fromTo(".hero__bottom", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 1);
       const split = SplitText.create(headlineParts, {
         type: "lines,chars", mask: "lines", autoSplit: true, aria: "none",
@@ -34,9 +35,11 @@ export default function HeroMotion({ children, className = "" }) {
         },
       });
       timeline.play(0);
-      gsap.to(".hero__character-motion", {
-        y: conditions.desktop ? 65 : 24, ease: "none",
-        scrollTrigger: { trigger: element, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+      gsap.fromTo(".hero__character-motion", { y: 0 }, {
+        y: () => window.matchMedia("(min-width: 80rem)").matches ? 65 : 24,
+        force3D: true,
+        ease: "none",
+        scrollTrigger: { trigger: element, start: "top top", end: "bottom top", scrub: 0.2, invalidateOnRefresh: true },
       });
       return () => split.revert();
     }, root);
