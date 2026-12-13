@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu } from "lucide-react";
@@ -22,6 +22,43 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const theme = scrolled ? "light" : "dark";
+
+  useEffect(() => {
+    const element = root.current;
+    let previous = Math.max(0, window.scrollY);
+    let direction = 0;
+    let distance = 0;
+    element.dataset.hidden = "false";
+    const reveal = () => { element.dataset.hidden = "false"; distance = 0; };
+    const onScroll = () => {
+      // Clamp elastic overscroll so a bounce at either edge cannot flip the direction.
+      const maximum = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const current = Math.max(0, Math.min(window.scrollY, maximum));
+      const delta = current - previous;
+      previous = current;
+      if (menuOpen || current < element.offsetHeight + 32 || element.matches(":focus-within")) {
+        reveal();
+        return;
+      }
+      if (Math.abs(delta) < 0.5) return;
+      const nextDirection = Math.sign(delta);
+      distance = nextDirection === direction ? distance + Math.abs(delta) : Math.abs(delta);
+      direction = nextDirection;
+      // Small thresholds avoid jitter while making upward scrolling feel responsive.
+      if (distance >= (direction > 0 ? 14 : 6)) {
+        element.dataset.hidden = direction > 0 ? "true" : "false";
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", reveal);
+    element.addEventListener("focusin", reveal);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", reveal);
+      element.removeEventListener("focusin", reveal);
+      delete element.dataset.hidden;
+    };
+  }, [menuOpen, pathname]);
 
   useGSAP(() => {
     const element = root.current;
