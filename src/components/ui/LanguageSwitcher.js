@@ -31,7 +31,6 @@ export default function LanguageSwitcher() {
           <path stroke="#c8102e" strokeWidth="7" d="M30 0v40M0 20h60" />
         </>}
       </svg>
-      <span className="language-switcher__symbol" aria-hidden="true">{target === "ar" ? "ع" : "A"}</span>
     </a>
   );
 }
