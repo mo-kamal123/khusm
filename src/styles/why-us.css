@@ -24,11 +24,14 @@
 .why-us__circle--khusm { position: relative; z-index: 1; background: #72ead5; color: #052c26; font-weight: 600; box-shadow: 0 0 1.5rem #27aca233; }
 .why-us__circle--other { margin-left: -0.375rem; background: #303936; color: #d5ddda; }
 @media (max-width: 767px) {
-  .why-us__inner { padding-block: 4.5rem 5rem; }
+  .why-us { background: #071311; }
+  .why-us::before { display: none; }
+  .why-us__inner { padding-block: 3.5rem 4rem; }
   .why-us__heading { max-width: 28rem; }
   .why-us__heading h2 { font-size: clamp(2rem, 7.5vw, 2.75rem); }
-  .why-us__comparison { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; max-width: 27rem; margin-top: 3rem; }
+  .why-us__comparison { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 27rem; margin-top: 2rem; perspective: none; }
+  .why-us__card { box-shadow: none; }
   .why-us__card h3 { min-height: 3.5rem; }
   .why-us__card li { min-height: 3.5rem; }
-  .why-us__circle { width: 4rem; }
+  .why-us__circles { display: none; }
 }

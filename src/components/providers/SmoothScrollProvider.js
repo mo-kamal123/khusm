@@ -33,14 +33,13 @@ export default function SmoothScrollProvider({ children }) {
   useGSAP(() => {
     if (!enabled) return;
     const media = gsap.matchMedia();
-    // One ticker drives wheel, touch inertia, and in-page anchor transitions.
-    media.add("all", () => {
+    // Keep native scrolling on phones and touch devices; no perpetual RAF ticker.
+    media.add("(min-width: 64rem) and (hover: hover) and (pointer: fine)", () => {
       const lenis = new Lenis({
         autoRaf: false,
         lerp: 0.075,
         smoothWheel: true,
-        syncTouch: true,
-        syncTouchLerp: 0.075,
+        syncTouch: false,
         respectReducedMotion: false, // The shared preference already resolves system vs explicit user choice.
         anchors: false, // Handled below to preserve URL history and keyboard focus.
         allowNestedScroll: true,

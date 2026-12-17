@@ -14,7 +14,9 @@ export default function TextReveal({
 }) {
   const root = useRef(null);
   useMotion(root, () => {
-    const type = ["chars", "words", "lines"].includes(split) ? split : "lines";
+    // Character wrappers disconnect Arabic glyphs; animate complete words instead.
+    const requested = split === "chars" && document.documentElement.dir === "rtl" ? "words" : split;
+    const type = ["chars", "words", "lines"].includes(requested) ? requested : "lines";
     const instance = SplitText.create(root.current, {
       type: type === "chars" ? "lines,words,chars" : type === "words" ? "lines,words" : "lines",
       autoSplit: true,

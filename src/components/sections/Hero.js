@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import character from "../../../public/images/Hero khusm try.webp";
 import background from "../../../public/images/Teal Arc on Dark Gradient.png";
@@ -6,13 +6,20 @@ import HeroMotion from "@/components/animations/HeroMotion";
 import Container from "@/components/ui/Container";
 import MagneticButton from "@/components/animations/MagneticButton";
 import Button from "@/components/ui/Button";
-import { heroContent } from "@/constants/home";
 import { inter, spaceGrotesk } from "@/lib/fonts";
 
-export default function Hero() {
+export default function Hero({ t }) {
+  const heroContent = t("hero", { returnObjects: true });
+  const { props: backgroundProps } = getImageProps({ src: background, alt: "", fill: true, sizes: "100vw" });
+
   return (
     <HeroMotion className={`${spaceGrotesk.variable} ${inter.variable}`}>
-      <div className="hero__background" aria-hidden="true"><Image src={background} alt="" fill sizes="100vw" preload className="hero__background-image" /></div>
+      <div className="hero__background" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 48rem)" srcSet={backgroundProps.srcSet} sizes={backgroundProps.sizes} />
+          <Image src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" fill className="hero__background-image" />
+        </picture>
+      </div>
       <Container className="hero__stage">
         <p className="hero__eyebrow">{heroContent.eyebrow}</p>
         <div className="hero__visual">
@@ -31,7 +38,7 @@ export default function Hero() {
           <MagneticButton href={heroContent.primaryAction.href}>{heroContent.primaryAction.label}<ArrowUpRight size={17} aria-hidden="true" /></MagneticButton>
           <Button variant="secondary" className="hero__secondary" href={heroContent.secondaryAction.href}>{heroContent.secondaryAction.label}<ArrowDown size={17} aria-hidden="true" /></Button>
         </div>
-        <div className="hero__bottom"><span>Design with purpose. Build with intent.</span><a href="#about" className="hero__scroll">Scroll to discover<ArrowDown size={14} aria-hidden="true" /></a><span className="hero__edition">A different perspective / KHUSM</span></div>
+        <div className="hero__bottom"><span>{heroContent.purpose}</span><a href="#about" className="hero__scroll">{heroContent.scroll}<ArrowDown size={14} aria-hidden="true" /></a><span className="hero__edition">{heroContent.edition}</span></div>
       </Container>
     </HeroMotion>
   );

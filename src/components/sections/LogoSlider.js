@@ -5,6 +5,7 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useMotion } from "@/hooks/use-motion";
 import { showcaseLogos } from "@/constants/logos";
 import { spaceGrotesk } from "@/lib/fonts";
+import { useTranslation } from "react-i18next";
 
 function LogoMark({ logo }) {
   return <span className={`logos__mark logos__mark--${logo.symbol}`}>
@@ -20,6 +21,7 @@ function LogoMark({ logo }) {
 }
 
 export default function LogoSlider() {
+  const { t } = useTranslation();
   const root = useRef(null);
   const animation = useRef(null);
   const controls = useRef({ hover: false, focus: false, visible: false });
@@ -58,7 +60,7 @@ export default function LogoSlider() {
     };
   });
 
-  return <section ref={root} className={`logos ${spaceGrotesk.variable}`} data-theme="light" aria-label="Test logo showcase">
+  return <section ref={root} className={`logos ${spaceGrotesk.variable}`} dir="ltr" data-theme="light" aria-label={t("common.logoShowcase")}>
     <div className="logos__window" onMouseEnter={() => { controls.current.hover = true; syncPlayback(); }} onMouseLeave={() => { controls.current.hover = false; syncPlayback(); }} onFocusCapture={() => { controls.current.focus = true; syncPlayback(); }} onBlurCapture={() => { controls.current.focus = false; syncPlayback(); }}>
       <div className="logos__rail">{[0, 1].map((copy) => <ul key={copy} className={`logos__group${copy ? " logos__group--copy" : ""}`} aria-hidden={copy ? true : undefined}>{showcaseLogos.map((logo) => <li key={logo.name} className="logos__slot"><LogoMark logo={logo} /></li>)}</ul>)}</div>
     </div>

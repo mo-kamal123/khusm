@@ -2,8 +2,10 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function ServiceDropdown({ services, value, onChange, invalid, triggerRef }) {
+  const { t } = useTranslation();
   const id = useId();
   const root = useRef(null);
   const search = useRef({ text: "", time: 0 });
@@ -57,16 +59,16 @@ export default function ServiceDropdown({ services, value, onChange, invalid, tr
     <div className="contact__dropdown" ref={root} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
       <input type="hidden" name="service" value={value} />
       <button ref={triggerRef} type="button" role="combobox" className="contact__dropdown-trigger" aria-labelledby={`${id}-label ${id}-value`} aria-expanded={open} aria-controls={open ? `${id}-list` : undefined} aria-haspopup="listbox" aria-required="true" aria-invalid={invalid || undefined} aria-describedby={invalid ? `${id}-error` : undefined} aria-activedescendant={open ? `${id}-option-${active}` : undefined} onKeyDown={onKeyDown} onClick={() => { setActive(Math.max(0, services.indexOf(value))); setOpen(!open); }}>
-        <span id={`${id}-label`} className="contact__sr-only">Service</span>
-        <span id={`${id}-value`} data-placeholder={!value}>{value || "Choose a service"}</span>
+        <span id={`${id}-label`} className="contact__sr-only">{t("form.service")}</span>
+        <span id={`${id}-value`} data-placeholder={!value}>{value || t("form.chooseService")}</span>
         <ChevronDown size={16} aria-hidden="true" />
       </button>
-      {open && <ul id={`${id}-list`} role="listbox" aria-label="Services" className="contact__dropdown-menu" data-lenis-prevent onMouseDown={(event) => event.preventDefault()}>
+      {open && <ul id={`${id}-list`} role="listbox" aria-label={t("form.services")} className="contact__dropdown-menu" data-lenis-prevent onMouseDown={(event) => event.preventDefault()}>
         {services.map((service, index) => <li key={service} id={`${id}-option-${index}`} role="option" aria-selected={value === service} data-active={active === index} onPointerMove={() => setActive(index)} onClick={() => choose(index)}>
           <span>{service}</span>{value === service && <Check size={15} aria-hidden="true" />}
         </li>)}
       </ul>}
-      {invalid && <p id={`${id}-error`} className="contact__dropdown-error">Please choose a service.</p>}
+      {invalid && <p id={`${id}-error`} className="contact__dropdown-error">{t("form.serviceError")}</p>}
     </div>
   );
 }
