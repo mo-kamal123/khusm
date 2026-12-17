@@ -1,0 +1,59 @@
+.language-switcher { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 0.375rem; min-width: 3.5rem; min-height: 2.75rem; padding-inline: 0.625rem; border: 0; border-radius: 0; background: transparent; font-size: 0.875rem; line-height: 1.5; }
+.language-switcher__flag { display: block; flex-shrink: 0; overflow: hidden; }
+.navbar__bar { gap: clamp(0.75rem, 2vw, 2rem); }
+.language-switcher { margin-inline-start: auto; }
+@media (min-width: 64rem) { .language-switcher { margin-inline-start: 0; } }
+@media (max-width: 479px) {
+  .site-header .logo { width: clamp(6rem, 29vw, 8rem); }
+  .navbar__toggle { gap: 0.375rem; font-size: 0.875rem; }
+  .language-switcher { padding-inline: 0.5rem; font-size: 0.8125rem; }
+}
+
+/* Arabic uses connected glyphs: avoid Latin tracking and tight line boxes. */
+html[lang="ar"] body,
+html[lang="ar"] :where(.hero, .hero__headline, .hero__strapline, .about, .services, .services__heading h2, .services__link, .products, .products__heading h2, .product-card__identity h3, .product-details__body h2, .process, .process__heading h2, .process__copy h3, .why-us, .why-us__heading h2, .why-us__card h3, .contact, .contact__heading h2, .contact__form-caption, .site-footer, .mobile-menu__number, .eyebrow) { font-family: var(--font-arabic), Arial, sans-serif; }
+html[lang="ar"] body * { letter-spacing: normal; }
+html[lang="ar"] :where(h1, h2, h3, .hero__headline, .hero__strapline, .about__introduction, .services__link, .contact__form-caption) { line-height: 1.45; }
+html[lang="ar"] .product-card .product-card__identity h3 { white-space: normal; font-size: clamp(1.25rem, 6cqw, 2.5rem); }
+html[lang="ar"] .about__title { font-size: clamp(4rem, 12vw, 11rem); }
+html[lang="ar"] .why-us__circle { line-height: 1.5; }
+
+/* Directional layouts mirror, while branded artwork and image rails stay LTR. */
+html[dir="rtl"] .logo { direction: ltr; }
+html[dir="rtl"] .desktop-navigation { margin-left: 0; margin-inline-start: auto; }
+html[dir="rtl"] .mobile-menu__link > svg { margin-left: 0; margin-inline-start: auto; }
+html[dir="rtl"] .mobile-menu__link > svg,
+html[dir="rtl"] .button > svg:not(.lucide-arrow-down),
+html[dir="rtl"] .product-card__action > svg,
+html[dir="rtl"] .site-footer__top > svg,
+html[dir="rtl"] .contact__submit-icon > svg { scale: -1 1; }
+html[dir="rtl"] .hero__strapline { right: auto; left: 0; text-align: left; top: calc(14% + 1.45 * clamp(2.5rem, 6.9vw, 7.75rem) + 0.75rem); }
+html[dir="rtl"] .hero__description { text-align: start; }
+html[dir="rtl"] .services__item[data-active="true"] .services__link { transform: translateX(-1rem); }
+html[dir="rtl"] .services__image-index { left: auto; right: 1.25rem; }
+html[dir="rtl"] .products__window, html[dir="rtl"] .products__rail { direction: ltr; }
+html[dir="rtl"] .product-card { direction: rtl; }
+html[dir="rtl"] .product-card__number { right: auto; left: 1.25rem; direction: ltr; }
+html[dir="rtl"] .products__counter { direction: ltr; }
+html[dir="rtl"] .product-details__close { right: auto; left: 1rem; }
+html[dir="rtl"] .process__copy { text-align: left; }
+html[dir="rtl"] .process__step:nth-of-type(odd) .process__copy { text-align: right; }
+html[dir="rtl"] .why-us__circle--other { margin-left: 0; margin-inline-start: -0.375rem; }
+html[dir="rtl"] .contact__dropdown-trigger, html[dir="rtl"] .contact__submit { text-align: start; }
+html[dir="rtl"] .contact__field::after, html[dir="rtl"] .contact__submit::after { transform-origin: right; }
+html[dir="rtl"] .site-footer__links { align-items: flex-start; }
+
+@media (max-width: 47.999rem) {
+  html[lang="ar"] .hero__headline { line-height: 1.35; }
+  html[dir="rtl"] .hero__eyebrow, html[dir="rtl"] .hero__strapline { text-align: start; }
+  html[dir="rtl"] .hero__strapline { inset: auto; }
+  html[dir="rtl"] .services__item[data-active="true"] .services__link { transform: translateX(-0.5rem); }
+  html[dir="rtl"] .process__line { left: auto; right: 1.125rem; }
+  html[dir="rtl"] .process__copy, html[dir="rtl"] .process__step:nth-of-type(odd) .process__copy { text-align: right; }
+}
+@media (min-width: 80rem) {
+  html[dir="rtl"] .hero__eyebrow { left: auto; right: 0; text-align: right; }
+  html[dir="rtl"] .hero__description { left: auto; right: 0; }
+  html[dir="rtl"] .hero__actions { right: auto; left: 0; }
+  html[dir="rtl"] .hero__strapline { top: calc(15% + 1.45 * clamp(5.5rem, 7.4vw, 8.25rem) + 0.75rem); }
+}

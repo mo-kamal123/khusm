@@ -4,9 +4,11 @@ import { useRef, useState, useEffect } from "react";
 import { gsap } from "@/lib/gsap";
 import { useMotion } from "@/hooks/use-motion";
 import { classNames } from "@/lib/class-names";
+import { useTranslation } from "react-i18next";
 
 // Text items only: duplicated decorative content must never contain focusable controls.
 export default function Marquee({ items, speed = 60, label = "Scrolling list", className, ...props }) {
+  const { t } = useTranslation();
   const root = useRef(null);
   const track = useRef(null);
   const group = useRef(null);
@@ -62,14 +64,14 @@ export default function Marquee({ items, speed = 60, label = "Scrolling list", c
   return (
     <div ref={root} className={classNames("marquee", className)} {...props}>
       <div className="sr-only">{label}: {items.join(", ")}</div>
-      <div className="marquee__viewport" aria-hidden="true">
+      <div className="marquee__viewport" aria-hidden="true" dir="ltr">
         <div ref={track} className="marquee__track">
           <div ref={group} className="marquee__group">{items.map((item, index) => <span key={index}>{item}</span>)}</div>
           <div className="marquee__group marquee__copy">{items.map((item, index) => <span key={index}>{item}</span>)}</div>
         </div>
       </div>
       <button ref={pauseButton} className="button button--secondary button--sm marquee__pause" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>
-        {paused ? "Resume motion" : "Pause motion"}
+        {paused ? t("common.resumeMotion") : t("common.pauseMotion")}
       </button>
     </div>
   );

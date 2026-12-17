@@ -4,8 +4,10 @@ import { useRef } from "react";
 import Link from "next/link";
 import { gsap } from "@/lib/gsap";
 import { useMotion } from "@/hooks/use-motion";
+import { useTranslation } from "react-i18next";
 
 export default function FooterWordmark() {
+  const { t, i18n } = useTranslation();
   const root = useRef(null);
   useMotion(root, () => {
     gsap.fromTo(root.current.querySelector(".site-footer__wordmark-inner"), { yPercent: 105 }, {
@@ -23,7 +25,7 @@ export default function FooterWordmark() {
   }
 
   return (
-    <Link ref={root} href="/" className="site-footer__wordmark" aria-label="KHUSM home" onPointerMove={moveGlow} onPointerEnter={moveGlow}>
+    <Link ref={root} href={`/${i18n.language}`} dir="ltr" className="site-footer__wordmark" aria-label={t("common.home")} onPointerMove={moveGlow} onPointerEnter={moveGlow}>
       <span className="site-footer__wordmark-inner">
       <svg viewBox="0 0 1200 300" aria-hidden="true" className="site-footer__letters">
         <defs><linearGradient id="footer-letter-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#2b2b2e" /><stop offset="100%" stopColor="#171719" /></linearGradient></defs>

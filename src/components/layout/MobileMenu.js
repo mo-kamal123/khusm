@@ -5,12 +5,16 @@ import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { animationConfig } from "@/lib/animation-config";
-import { navigation, contact } from "@/constants/navigation";
+import { useTranslation } from "react-i18next";
+import { localizedPath } from "@/i18n/config";
 import { useScrollLock } from "@/components/providers/SmoothScrollProvider";
 import Logo from "@/components/ui/Logo";
 import { useMotionPreference } from "@/components/providers/MotionPreferenceProvider";
 
 export default function MobileMenu({ open, onClose, pathname }) {
+  const { t, i18n } = useTranslation();
+  const navigation = t("navigation", { returnObjects: true }).map((item) => ({ ...item, href: localizedPath(item.href, i18n.language) }));
+  const contact = { label: t("contactLink.label"), href: localizedPath(t("contactLink.href"), i18n.language) };
   const dialog = useRef(null);
   const release = useRef(null);
   const lockScroll = useScrollLock();
@@ -96,10 +100,10 @@ export default function MobileMenu({ open, onClose, pathname }) {
       <div className="mobile-menu__panel">
         <div className="mobile-menu__top">
           <Logo theme="dark" />
-          <button type="button" className="mobile-menu__close" aria-label="Close navigation" onClick={onClose}><X size={24} aria-hidden="true" /></button>
+          <button type="button" className="mobile-menu__close" aria-label={t("common.closeNavigation")} onClick={onClose}><X size={24} aria-hidden="true" /></button>
         </div>
-        <p id="mobile-menu-title" className="eyebrow">Explore KHUSM</p>
-        <nav aria-label="Mobile navigation">
+        <p id="mobile-menu-title" className="eyebrow">{t("common.explore")}</p>
+        <nav aria-label={t("common.mobileNavigation")}>
           <ul className="mobile-menu__list">
             {navigation.map(({ label, href }, index) => (
               <li key={href}><Link href={href} className="mobile-menu__link" onNavigate={navigate} aria-current={href === pathname ? "page" : undefined}><span className="mobile-menu__number">0{index + 1}</span>{label}<ArrowUpRight size={28} aria-hidden="true" /></Link></li>
@@ -107,7 +111,7 @@ export default function MobileMenu({ open, onClose, pathname }) {
           </ul>
         </nav>
         <a className="button button--primary mobile-menu__contact" href={contact.href} onClick={navigate}>{contact.label}<ArrowUpRight size={18} aria-hidden="true" /></a>
-        <p className="mobile-menu__note">Software. Thoughtfully engineered.</p>
+        <p className="mobile-menu__note">{t("common.menuNote")}</p>
       </div>
     </dialog>
   );

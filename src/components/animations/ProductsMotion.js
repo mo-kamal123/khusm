@@ -11,6 +11,19 @@ export default function ProductsMotion({ children, className = "" }) {
   useGSAP(() => {
     if (!enabled) return;
     const media = gsap.matchMedia();
+    media.add("(max-width: 47.999rem)", () => {
+      // One short reveal per card; native scrolling stays independent of animation.
+      root.current.querySelectorAll(".product-card").forEach((card) => {
+        gsap.fromTo(card, { y: 32, opacity: 0 }, {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: card, start: "top 92%", once: true },
+        });
+      });
+    }, root);
     media.add("(min-width: 64rem) and (min-height: 44rem)", () => {
       const element = root.current;
       const viewport = element.querySelector(".products__viewport");

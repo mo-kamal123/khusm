@@ -1,4 +1,10 @@
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk, Noto_Sans_Arabic } from "next/font/google";
+
+export const arabic = Noto_Sans_Arabic({
+  variable: "--font-arabic",
+  subsets: ["arabic"],
+  display: "swap",
+});
 
 export const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",

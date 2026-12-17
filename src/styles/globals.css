@@ -12,6 +12,7 @@
 @import "./process.css";
 @import "./why-us.css";
 @import "./contact.css";
+@import "./i18n.css";
 
 @theme inline {
   --color-background: var(--background);

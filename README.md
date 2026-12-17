@@ -15,6 +15,20 @@ Open http://localhost:3000 to review the homepage hero.
 Open http://localhost:3000/design-system to review the preserved dark/light design-system preview.
 Open http://localhost:3000/motion to review the animation components.
 
+## English and Arabic
+
+The site uses `i18next` with `react-i18next`. Public pages and both component previews are available under `/en` and `/ar`, including `/ar/design-system` and `/ar/motion`. Visiting `/` defaults to English, or redirects to the language saved in the `khusm-locale` cookie. Existing `/motion` and `/design-system` links redirect to the selected language too. The language switcher preserves the current page, query, and section anchor.
+
+`src/app/[lang]/layout.js` validates the locale, sets the server-rendered `lang` and `dir`, and supplies localized metadata and alternate language links. Both locales are generated at build time. `src/i18n/server.js` creates separate i18next instances for server rendering; `I18nProvider` initializes the client with the same bundled resources to avoid a language flash or another translation request.
+
+- `src/i18n/locales/en.js` assembles English translations from the existing content constants and shared interface labels. Images and product IDs stay in the existing asset catalogs.
+- `src/i18n/locales/ar.json` contains the Arabic website translations, including form labels, accessibility text, product descriptions, and details.
+- `src/i18n/locales/previews.js` contains both languages for the internal component previews.
+- Server Components receive a fixed translator from `getTranslations(locale)`. Client Components use `useTranslation()` from `react-i18next`.
+- `src/styles/i18n.css` contains language-switcher styles and Arabic typography and RTL adjustments. Noto Sans Arabic is loaded through `next/font`; brand artwork and image rails retain their intended orientation. Arabic text reveals animate complete words to preserve connected lettering.
+
+When adding visible copy, provide matching English and Arabic keys. Localize links with `localizedPath(href, locale)` from `src/i18n/config.js`. Recheck both languages on mobile when changing layouts or translations.
+
 ### If animations appear disabled
 
 The default is **Full motion**: the hero, menu, and smooth scrolling start automatically, including when the browser reports reduced motion. Previously saved motion preferences remain respected. The footer preference dropdown has been removed.

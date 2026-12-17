@@ -3,10 +3,12 @@ import { ArrowDown } from "lucide-react";
 import Container from "@/components/ui/Container";
 import ProductsMotion from "@/components/animations/ProductsMotion";
 import ProductDetails from "@/components/ui/ProductDetails";
-import { products, productsContent } from "@/constants/products";
+import { products as productAssets } from "@/constants/products";
 import { inter, spaceGrotesk } from "@/lib/fonts";
 
-export default function Products() {
+export default function Products({ t }) {
+  const productsContent = t("products", { returnObjects: true });
+  const products = productAssets.map((item) => ({ ...item, ...productsContent.items[item.id] }));
   const total = String(products.length).padStart(2, "0");
   return (
     <ProductsMotion className={`${spaceGrotesk.variable} ${inter.variable}`}>
@@ -35,10 +37,10 @@ export default function Products() {
           </div>
         </div>
         <Container className="products__footer">
-          <p className="products__hint"><ArrowDown size={15} aria-hidden="true" /><span>Scroll to explore</span></p>
+          <p className="products__hint"><ArrowDown size={15} aria-hidden="true" /><span>{productsContent.scroll}</span></p>
           <div className="products__progress" aria-hidden="true"><span /></div>
           <p className="products__counter" aria-hidden="true"><span className="products__current">01</span><span>/ {total}</span></p>
-          <p className="products__fallback-note">Product portfolio / Illustrative imagery</p>
+          <p className="products__fallback-note">{productsContent.note}</p>
         </Container>
       </div>
     </ProductsMotion>

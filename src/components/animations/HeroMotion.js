@@ -11,11 +11,12 @@ export default function HeroMotion({ children, className = "" }) {
   useGSAP(() => {
     if (!enabled) return;
     const media = gsap.matchMedia();
-    // Resize should refresh scroll distances without replaying the entrance.
-    media.add("all", () => {
+    // Phones and touch devices keep the server-rendered hero visible and static.
+    media.add("(min-width: 48rem) and (hover: hover) and (pointer: fine)", () => {
       const element = root.current;
       const navbar = document.querySelector(".navbar__bar");
       const headlineParts = element.querySelectorAll(".hero__headline-part");
+      const rtl = document.documentElement.dir === "rtl";
       // Keep the shared sequence outside onSplit: font/width changes must only rebuild text.
       const timeline = gsap.timeline({ paused: true, defaults: { ease: animationConfig.ease.reveal } })
         .fromTo(navbar, { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0)
@@ -27,9 +28,9 @@ export default function HeroMotion({ children, className = "" }) {
         .fromTo(".hero__figure", { opacity: 0 }, { opacity: 1, duration: 1.1 }, 0.6)
         .fromTo(".hero__bottom", { opacity: 0 }, { opacity: 1, duration: 0.7 }, 1);
       const split = SplitText.create(headlineParts, {
-        type: "lines,chars", mask: "lines", autoSplit: true, aria: "none",
+        type: rtl ? "lines,words" : "lines,chars", mask: "lines", autoSplit: true, aria: "none",
         onSplit(self) {
-          const text = gsap.fromTo(self.chars, { yPercent: 110 }, { yPercent: 0, duration: 0.95, stagger: 0.025, ease: animationConfig.ease.reveal });
+          const text = gsap.fromTo(rtl ? self.words : self.chars, { yPercent: 110 }, { yPercent: 0, duration: 0.95, stagger: 0.025, ease: animationConfig.ease.reveal });
           timeline.add(text, 0.18);
           return text;
         },
